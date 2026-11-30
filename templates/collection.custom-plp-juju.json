@@ -125,7 +125,7 @@
       "type": "featured-collection",
       "settings": {
         "title": "",
-        "home_featured_products": "",
+        "home_featured_products": "jujubee",
         "per_row": 4,
         "rows": 6,
         "mobile_scrollable": false,
