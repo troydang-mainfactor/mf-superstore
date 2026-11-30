@@ -64,18 +64,18 @@
         "logo_layout": "stacked",
         "main_menu": "jujubee-menu",
         "show_social_icons": true,
-        "social_facebook_link": "",
-        "social_twitter_link": "",
+        "social_facebook_link": "https://www.facebook.com/jujubeefans/",
+        "social_twitter_link": "https://x.com/jujuboston",
         "social_pinterest_link": "",
-        "social_instagram_link": "",
+        "social_instagram_link": "https://www.instagram.com/jujubeeonline/",
         "social_snapchat_link": "",
         "social_tiktok_link": "",
         "social_tumblr_link": "",
         "social_linkedin_link": "",
-        "social_youtube_link": "",
+        "social_youtube_link": "https://www.youtube.com/jujuboston",
         "social_vimeo_link": "",
         "social_apple_link": "",
-        "social_spotify_link": ""
+        "social_spotify_link": "https://open.spotify.com/artist/4YJKhu78Ddth48vou16B7U?si=NPEzMeFhTCulMhOFvFPawA&nd=1&dlsi=5aab0e1c61f7405c"
       }
     },
     "main": {
