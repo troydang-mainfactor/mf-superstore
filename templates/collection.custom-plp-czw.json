@@ -64,7 +64,7 @@
         "title": "",
         "home_featured_products": "czw-wresting",
         "per_row": 3,
-        "rows": 5,
+        "rows": 3,
         "mobile_scrollable": true,
         "view_all": false,
         "divider": false
