@@ -90,7 +90,7 @@
       ],
       "custom_css": [
         "a {color: #d80000;}",
-        "h1,p,span,div,button,label,select,input {font-family: \"Nowduke-Regular\", sans-serif !important;}"
+        "h1,p,span,div,button,label,select,input {font-family: \"Amarai-Regular\", sans-serif !important;}"
       ],
       "settings": {
         "sku_enable": false,
