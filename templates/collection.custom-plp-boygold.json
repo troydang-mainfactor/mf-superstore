@@ -48,34 +48,6 @@
         "social_spotify_link": ""
       }
     },
-    "blocks_UMUwHP": {
-      "type": "_blocks",
-      "blocks": {
-        "ai_gen_block_fe137ac_mxUB4k": {
-          "type": "ai_gen_block_fe137ac",
-          "settings": {
-            "text": "CYBER MONDAY SALE: 20% OFF STOREWIDE",
-            "link_text": "",
-            "link_url": "",
-            "show_icon": false,
-            "icon_type": "megaphone",
-            "icon_size": 20,
-            "background_color": "#000000",
-            "text_color": "#ffffff",
-            "link_color": "#ffffff",
-            "link_hover_color": "#cccccc",
-            "font_size": 17,
-            "padding": 12
-          },
-          "blocks": {}
-        }
-      },
-      "block_order": [
-        "ai_gen_block_fe137ac_mxUB4k"
-      ],
-      "name": "Announcement bar",
-      "settings": {}
-    },
     "17951520786ef85e40": {
       "type": "_blocks",
       "blocks": {
@@ -303,7 +275,6 @@
   },
   "order": [
     "custom-page-header",
-    "blocks_UMUwHP",
     "17951520786ef85e40",
     "slideshow_FXxryp",
     "17586693425605704b",
