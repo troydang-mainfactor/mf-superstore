@@ -116,6 +116,7 @@
       "blocks": {
         "ai_gen_block_6f83755_rcLWp3": {
           "type": "ai_gen_block_6f83755",
+          "disabled": true,
           "settings": {
             "desktop_image": "shopify://shop_images/SR-BFCM-70_OFF-BANNER_1.png",
             "mobile_image": "shopify://shop_images/SR-BFCM-70_OFF-EMAIL.png",
@@ -137,6 +138,7 @@
       "block_order": [
         "ai_gen_block_6f83755_rcLWp3"
       ],
+      "disabled": true,
       "name": "Hero image",
       "settings": {}
     },
