@@ -21,7 +21,7 @@
             "show_icon": false,
             "icon_type": "megaphone",
             "icon_size": 20,
-            "background_color": "#CED0D4",
+            "background_color": "#ced0d4",
             "text_color": "#000000",
             "link_color": "#ffffff",
             "link_hover_color": "#cccccc",
@@ -34,6 +34,7 @@
       "block_order": [
         "ai_gen_block_fe137ac_7krTUf"
       ],
+      "disabled": true,
       "name": "Announcement bar",
       "settings": {}
     },
