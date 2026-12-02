@@ -15,7 +15,7 @@
         "ai_gen_block_fe137ac_f6TF6i": {
           "type": "ai_gen_block_fe137ac",
           "settings": {
-            "text": "We’re moving our Warehouse! Orders placed today may experience slight delays in fulfillment.",
+            "text": "20% OFF ALL ITEMS UNTIL 12/7!",
             "link_text": "",
             "link_url": "",
             "show_icon": false,
@@ -34,7 +34,6 @@
       "block_order": [
         "ai_gen_block_fe137ac_f6TF6i"
       ],
-      "disabled": true,
       "name": "Announcement bar",
       "settings": {}
     },
