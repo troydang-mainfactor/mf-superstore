@@ -90,6 +90,9 @@
       "block_order": [
         "product_grid_kD9H8H"
       ],
+      "custom_css": [
+        ".grid-product {justify-content: center !important; gap: 12px !important; max-width: 1000px; margin-left: auto !important; margin-right: auto !important; padding: 50px !important;}"
+      ],
       "settings": {
         "enable_sidebar": false,
         "collapsed": false,
