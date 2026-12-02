@@ -12,11 +12,12 @@
     "custom-page-header": {
       "type": "custom-page-header",
       "settings": {
-        "color_page_background": "#F7F7F7",
+        "color_page_background": "rgba(0,0,0,0)",
+        "color_page_background_image": "shopify://shop_images/Untitled_Design_-_2026-12-02T151746.022.png",
         "color_page_text": "#000000",
         "color_button_background": "#000000",
         "color_button_text": "#000000",
-        "color_product_tag_background": "#DE2E2E",
+        "color_product_tag_background": "#de2e2e",
         "color_product_tag_text": "#ffffff",
         "color_cart_dot": "#ff4f33",
         "type_heading_font_family": "dm_sans_n4",
