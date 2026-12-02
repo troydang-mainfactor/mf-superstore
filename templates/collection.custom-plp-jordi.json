@@ -13,7 +13,8 @@
       "type": "custom-page-header",
       "custom_css": [],
       "settings": {
-        "color_page_background": "#f7f7f7",
+        "color_page_background": "rgba(0,0,0,0)",
+        "color_page_background_image": "shopify://shop_images/Untitled_Design_-_2026-12-02T151746.022.png",
         "color_page_text": "#000000",
         "color_button_background": "#000000",
         "color_button_text": "#000000",
