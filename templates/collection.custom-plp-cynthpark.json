@@ -9,6 +9,34 @@
  */
 {
   "sections": {
+    "blocks_QALigK": {
+      "type": "_blocks",
+      "blocks": {
+        "ai_gen_block_fe137ac_4jaENB": {
+          "type": "ai_gen_block_fe137ac",
+          "settings": {
+            "text": "15% OFF SITEWIDE",
+            "link_text": "",
+            "link_url": "shopify://collections/cynthia-parker",
+            "show_icon": false,
+            "icon_type": "megaphone",
+            "icon_size": 20,
+            "background_color": "#F7C0D5",
+            "text_color": "#ffffff",
+            "link_color": "#ffffff",
+            "link_hover_color": "#cccccc",
+            "font_size": 20,
+            "padding": 12
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "ai_gen_block_fe137ac_4jaENB"
+      ],
+      "name": "Announcement bar",
+      "settings": {}
+    },
     "custom-page-header": {
       "type": "custom-page-header",
       "custom_css": [
@@ -34,6 +62,7 @@
         "desktop_logo_width": 180,
         "mobile_logo_width": 120,
         "logo_link": "shopify://collections/cynthia-parker",
+        "logo_layout": "stacked",
         "main_menu": "",
         "show_social_icons": true,
         "social_facebook_link": "",
@@ -201,6 +230,7 @@
     }
   },
   "order": [
+    "blocks_QALigK",
     "custom-page-header",
     "collection-header",
     "main-collection",
