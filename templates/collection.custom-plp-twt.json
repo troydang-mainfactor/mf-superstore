@@ -175,7 +175,7 @@
             "email_placeholder": "Enter your email",
             "button_label": "Subscribe",
             "success_message": "Thanks for subscribing!",
-            "subscriber_tag": "EMELIE",
+            "subscriber_tag": "TWT",
             "desktop_width_percent": 100,
             "padding": 40,
             "text_alignment": "center",
@@ -203,7 +203,7 @@
         "ai_gen_block_a0b8580_peTyWB"
       ],
       "custom_css": [
-        "p, input, input::placeholder, button {font-family: 'Nowduke-Regular', sans-serif !important;}"
+        "p,input,input::placeholder,button {font-family: \"Nowduke-Regular\", sans-serif !important;}"
       ],
       "name": "Newsletter signup",
       "settings": {}
