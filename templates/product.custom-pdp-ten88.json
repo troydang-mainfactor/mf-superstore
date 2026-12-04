@@ -88,8 +88,8 @@
         "description"
       ],
       "custom_css": [
-        ".page-content,.product-section,.variant-input-wrap label,table,th,td{background:#fff;color:#0a0a0a}",
-        "h1,p,a,span,div,label,th,td{color:#0a0a0a}",
+        ".page-content,.product-section,.variant-input-wrap label,table,th,td{background:#fff;color:#0a0a0a;font-family:Inter-Regular,sans-serif}",
+        "h1,p,a,span,div,label,th,td,button{color:#0a0a0a;font-family:Inter-Regular,sans-serif}",
         ".variant-input-wrap label,th,td{border:1px solid #dedede;box-shadow:none}",
         ".variant-input-wrap input:checked+label,.add-to-cart,.add-to-cart span{background:#0a0a0a;color:#fff;border-color:#0a0a0a}"
       ],
