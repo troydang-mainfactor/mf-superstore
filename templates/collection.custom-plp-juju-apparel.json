@@ -33,7 +33,7 @@
         "logo_link": "shopify://collections/jujubee",
         "logo_layout": "stacked",
         "main_menu": "jujubee-menu",
-        "show_social_icons": false,
+        "show_social_icons": true,
         "social_facebook_link": "https://www.facebook.com/jujubeefans/",
         "social_twitter_link": "https://x.com/jujuboston",
         "social_pinterest_link": "",
