@@ -90,8 +90,8 @@
     "featured_collection_aHXPK6": {
       "type": "featured-collection",
       "custom_css": [
-        "a {color: #ffff;}",
-        "a {font-family: NeueHaasDisplay-Roman;}"
+        "{background-color: #F5F3EF; color: #0a0a0a;}",
+        "a,.grid-product__title,.grid-product__price {color: #0a0a0a; font-family: NeueHaasDisplay-Roman;}"
       ],
       "settings": {
         "title": "",
