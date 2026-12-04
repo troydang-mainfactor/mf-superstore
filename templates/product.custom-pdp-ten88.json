@@ -34,7 +34,7 @@
         "desktop_logo_width": 250,
         "mobile_logo_width": 150,
         "logo_link": "shopify://collections/ten88",
-        "logo_layout": "stacked",
+        "logo_layout": "inline",
         "main_menu": "",
         "show_social_icons": true,
         "social_facebook_link": "",
@@ -172,6 +172,7 @@
       "block_order": [
         "ai_gen_block_a0b8580_ahtf8H"
       ],
+      "disabled": true,
       "custom_css": [
         "a {color: #ffff;}",
         "a,h2 {font-family: NeueHaasDisplay-Roman;}"
