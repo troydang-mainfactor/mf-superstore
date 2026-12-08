@@ -21,7 +21,7 @@
             "show_icon": false,
             "icon_type": "megaphone",
             "icon_size": 20,
-            "background_color": "#AE3333",
+            "background_color": "#ae3333",
             "text_color": "#ffffff",
             "link_color": "#ffffff",
             "link_hover_color": "#cccccc",
@@ -40,9 +40,9 @@
             "show_icon": false,
             "icon_type": "megaphone",
             "icon_size": 20,
-            "background_color": "#FFFFFF",
-            "text_color": "#AE3333",
-            "link_color": "#AE3333",
+            "background_color": "#ffffff",
+            "text_color": "#ae3333",
+            "link_color": "#ae3333",
             "link_hover_color": "#cccccc",
             "font_size": 14,
             "padding": 12
@@ -54,6 +54,7 @@
         "ai_gen_block_fe137ac_XU8E46",
         "ai_gen_block_fe137ac_RWFGiL"
       ],
+      "disabled": true,
       "name": "Announcement bar",
       "settings": {}
     },
