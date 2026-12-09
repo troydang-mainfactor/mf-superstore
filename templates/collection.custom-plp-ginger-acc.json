@@ -34,6 +34,7 @@
       "block_order": [
         "ai_gen_block_fe137ac_3mJwN7"
       ],
+      "disabled": true,
       "name": "Announcement bar",
       "settings": {}
     },
