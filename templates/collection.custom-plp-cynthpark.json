@@ -14,6 +14,7 @@
       "blocks": {
         "ai_gen_block_fe137ac_4jaENB": {
           "type": "ai_gen_block_fe137ac",
+          "disabled": true,
           "settings": {
             "text": "15% OFF SITEWIDE",
             "link_text": "",
@@ -84,6 +85,7 @@
       "blocks": {
         "ai_gen_block_3bd0312_kCzhLp": {
           "type": "ai_gen_block_3bd0312",
+          "disabled": true,
           "settings": {
             "banner_one_desktop": "shopify://shop_images/BANNER_a8522625-b97a-4ff5-a354-c3943f1d068e.png",
             "banner_one_mobile": "shopify://shop_images/MOBILE.png",
