@@ -1,0 +1,673 @@
+{%- comment -%}
+  Schema name: EU withdrawal form
+  Online withdrawal function for EU consumers (Art. 11a, Consumer Rights Directive 2011/83/EU,
+  as amended by Directive (EU) 2023/2673). Brand-agnostic: every label, text, color and size is a section setting.
+  Submits through Shopify's native contact form, so it lands in the store contact inbox / Gorgias.
+{%- endcomment -%}
+
+{%- liquid
+  assign form_id = 'EuWithdrawalForm-' | append: section.id
+  assign request_type = section.settings.request_type | default: 'EU WITHDRAWAL REQUEST'
+  assign heading_tag = section.settings.heading_tag | default: 'h1'
+-%}
+
+{%- style -%}
+  #shopify-section-{{ section.id }} .eu-withdrawal {
+    --eu-w-max: {{ section.settings.max_width }}px;
+    --eu-w-pt: {{ section.settings.padding_top }}px;
+    --eu-w-pb: {{ section.settings.padding_bottom }}px;
+    --eu-w-gap: {{ section.settings.field_gap }}px;
+    --eu-w-align: {{ section.settings.text_align }};
+    --eu-w-heading-size: {{ section.settings.heading_size }}px;
+    --eu-w-body-size: {{ section.settings.body_size }}px;
+    --eu-w-label-weight: {{ section.settings.label_weight }};
+    --eu-w-input-radius: {{ section.settings.input_radius }}px;
+    --eu-w-input-border-width: {{ section.settings.input_border_width }}px;
+    --eu-w-input-height: {{ section.settings.input_height }}px;
+    --eu-w-button-radius: {{ section.settings.button_radius }}px;
+    --eu-w-button-height: {{ section.settings.button_height }}px;
+    {%- if section.settings.text_color != blank %}--eu-w-text: {{ section.settings.text_color }};{% endif %}
+    {%- if section.settings.background_color != blank %}--eu-w-bg: {{ section.settings.background_color }};{% endif %}
+    {%- if section.settings.input_bg != blank %}--eu-w-input-bg: {{ section.settings.input_bg }};{% endif %}
+    {%- if section.settings.input_text != blank %}--eu-w-input-text: {{ section.settings.input_text }};{% endif %}
+    {%- if section.settings.input_border != blank %}--eu-w-input-border: {{ section.settings.input_border }};{% endif %}
+    {%- if section.settings.button_bg != blank %}--eu-w-button-bg: {{ section.settings.button_bg }};{% endif %}
+    {%- if section.settings.button_text != blank %}--eu-w-button-text: {{ section.settings.button_text }};{% endif %}
+    {%- if section.settings.dropdown_bg != blank and section.settings.dropdown_bg.alpha > 0 %}--eu-w-dropdown-bg: {{ section.settings.dropdown_bg }};{% endif %}
+    {%- if section.settings.dropdown_text != blank and section.settings.dropdown_text.alpha > 0 %}--eu-w-dropdown-text: {{ section.settings.dropdown_text }};{% endif %}
+    {%- if section.settings.error_color != blank %}--eu-w-error: {{ section.settings.error_color }};{% endif %}
+    {%- if section.settings.success_bg != blank %}--eu-w-success-bg: {{ section.settings.success_bg }};{% endif %}
+  }
+{%- endstyle -%}
+
+<div class="eu-withdrawal">
+  <div class="eu-withdrawal__inner">
+    {%- if section.settings.heading != blank -%}
+      <{{ heading_tag }} class="eu-withdrawal__heading">{{ section.settings.heading | escape }}</{{ heading_tag }}>
+    {%- endif -%}
+
+    {%- form 'contact', id: form_id, class: 'eu-withdrawal__form' -%}
+      {%- if form.posted_successfully? -%}
+        <div class="eu-withdrawal__success" role="status">
+          {%- if section.settings.success_heading != blank -%}
+            <h2 class="eu-withdrawal__success-heading">{{ section.settings.success_heading | escape }}</h2>
+          {%- endif -%}
+          {{ section.settings.success_text }}
+          {%- if section.settings.show_timestamp -%}
+            <p class="eu-withdrawal__timestamp">
+              {{ section.settings.received_label | escape }}
+              <strong>{{ 'now' | date: section.settings.date_format }}</strong>
+            </p>
+          {%- endif -%}
+        </div>
+      {%- else -%}
+        {%- if section.settings.intro != blank -%}
+          <div class="eu-withdrawal__intro rte">{{ section.settings.intro }}</div>
+        {%- endif -%}
+
+        {%- if form.errors -%}
+          <div class="eu-withdrawal__errors" role="alert">{{ form.errors | default_errors }}</div>
+        {%- endif -%}
+
+        <input type="hidden" name="contact[Request type]" value="{{ request_type | escape }}">
+        <input type="hidden" name="contact[Store]" value="{{ shop.name | escape }}">
+        <input type="hidden" name="contact[Country]" value="{{ localization.country.name | escape }}">
+        <input type="hidden" name="contact[Site]" value="{{ request.host | escape }}">
+        <input type="hidden" name="contact[body]" value="{{ section.settings.statement_text | escape }}">
+
+        <div class="eu-withdrawal__field">
+          <label for="{{ form_id }}-name">{{ section.settings.name_label | escape }}{{ section.settings.required_marker | escape }}</label>
+          <input
+            class="eu-withdrawal__input"
+            type="text"
+            id="{{ form_id }}-name"
+            name="contact[name]"
+            autocomplete="name"
+            placeholder="{{ section.settings.name_placeholder | escape }}"
+            value="{{ form.name | default: customer.name | escape }}"
+            required
+          >
+        </div>
+
+        <div class="eu-withdrawal__field">
+          <label for="{{ form_id }}-email">{{ section.settings.email_label | escape }}{{ section.settings.required_marker | escape }}</label>
+          <input
+            class="eu-withdrawal__input"
+            type="email"
+            id="{{ form_id }}-email"
+            name="contact[email]"
+            autocomplete="email"
+            spellcheck="false"
+            autocapitalize="off"
+            placeholder="{{ section.settings.email_placeholder | escape }}"
+            value="{{ form.email | default: customer.email | escape }}"
+            required
+          >
+          {%- if section.settings.email_help != blank -%}
+            <small class="eu-withdrawal__help">{{ section.settings.email_help | escape }}</small>
+          {%- endif -%}
+        </div>
+
+        <div class="eu-withdrawal__field">
+          <label for="{{ form_id }}-order">{{ section.settings.order_label | escape }}{{ section.settings.required_marker | escape }}</label>
+          <input
+            class="eu-withdrawal__input"
+            type="text"
+            id="{{ form_id }}-order"
+            name="contact[Order number]"
+            placeholder="{{ section.settings.order_placeholder | escape }}"
+            required
+          >
+          {%- if section.settings.order_help != blank -%}
+            <small class="eu-withdrawal__help">{{ section.settings.order_help | escape }}</small>
+          {%- endif -%}
+        </div>
+
+        {%- if section.settings.show_scope -%}
+          <fieldset class="eu-withdrawal__field eu-withdrawal__scope">
+            <legend>{{ section.settings.scope_label | escape }}</legend>
+            <label class="eu-withdrawal__radio">
+              <input type="radio" name="contact[Withdrawal scope]" value="{{ section.settings.scope_all | escape }}" checked>
+              {{ section.settings.scope_all | escape }}
+            </label>
+            <label class="eu-withdrawal__radio">
+              <input type="radio" name="contact[Withdrawal scope]" value="{{ section.settings.scope_some | escape }}">
+              {{ section.settings.scope_some | escape }}
+            </label>
+            <div class="eu-withdrawal__items" hidden>
+              {%- if section.settings.show_search -%}
+                <div class="eu-withdrawal__search">
+                  <label for="{{ form_id }}-search">{{ section.settings.search_label | escape }}</label>
+                  <input
+                    class="eu-withdrawal__input"
+                    type="search"
+                    id="{{ form_id }}-search"
+                    placeholder="{{ section.settings.search_placeholder | escape }}"
+                    autocomplete="off"
+                    role="combobox"
+                    aria-expanded="false"
+                    aria-controls="{{ form_id }}-results"
+                    aria-autocomplete="list"
+                  >
+                  <ul class="eu-withdrawal__results" id="{{ form_id }}-results" role="listbox" hidden></ul>
+                  <div class="eu-withdrawal__picker" hidden>
+                    <p class="eu-withdrawal__picker-title"></p>
+                    <div class="eu-withdrawal__row">
+                      <label class="eu-withdrawal__variant-wrap">
+                        <span>{{ section.settings.variant_label | escape }}</span>
+                        <select class="eu-withdrawal__input eu-withdrawal__variant"></select>
+                      </label>
+                      <label class="eu-withdrawal__qty-wrap">
+                        <span>{{ section.settings.qty_label | escape }}</span>
+                        <input class="eu-withdrawal__input eu-withdrawal__qty" type="number" min="1" max="999" value="1" inputmode="numeric">
+                      </label>
+                      <button type="button" class="eu-withdrawal__add {{ section.settings.secondary_button_class | escape }}">
+                        {{- section.settings.add_label | escape -}}
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              {%- endif -%}
+
+              <details class="eu-withdrawal__manual"{% unless section.settings.show_search %} open{% endunless %}>
+                <summary>{{ section.settings.manual_toggle_label | escape }}</summary>
+                <div class="eu-withdrawal__manual-grid">
+                  <label>
+                    <span>{{ section.settings.manual_title_label | escape }}</span>
+                    <input class="eu-withdrawal__input" type="text" data-manual="title">
+                  </label>
+                  <label>
+                    <span>{{ section.settings.manual_variant_label | escape }}</span>
+                    <input class="eu-withdrawal__input" type="text" data-manual="variant">
+                  </label>
+                  <label>
+                    <span>{{ section.settings.manual_sku_label | escape }}</span>
+                    <input class="eu-withdrawal__input" type="text" data-manual="sku">
+                  </label>
+                  <label>
+                    <span>{{ section.settings.qty_label | escape }}</span>
+                    <input class="eu-withdrawal__input" type="number" min="1" max="999" value="1" inputmode="numeric" data-manual="qty">
+                  </label>
+                </div>
+                <button type="button" class="eu-withdrawal__manual-add {{ section.settings.secondary_button_class | escape }}">
+                  {{- section.settings.add_label | escape -}}
+                </button>
+              </details>
+
+              <div class="eu-withdrawal__selected" hidden>
+                <p class="eu-withdrawal__selected-label">{{ section.settings.selected_label | escape }}</p>
+                <ul class="eu-withdrawal__selected-list"></ul>
+              </div>
+              <p class="eu-withdrawal__item-error" role="alert" hidden>{{ section.settings.empty_items_error | escape }}</p>
+              <div class="eu-withdrawal__item-inputs"></div>
+            </div>
+          </fieldset>
+        {%- endif -%}
+
+        {%- if section.settings.show_comments -%}
+          <div class="eu-withdrawal__field">
+            <label for="{{ form_id }}-comments">{{ section.settings.comments_label | escape }}</label>
+            <textarea class="eu-withdrawal__input" id="{{ form_id }}-comments" name="contact[Comments]" rows="3"></textarea>
+          </div>
+        {%- endif -%}
+
+        {%- if section.settings.legal_note != blank -%}
+          <div class="eu-withdrawal__note rte">{{ section.settings.legal_note }}</div>
+        {%- endif -%}
+
+        <button type="submit" class="eu-withdrawal__submit {{ section.settings.button_class | escape }}">
+          {{- section.settings.confirm_label | default: 'Confirm withdrawal' | escape -}}
+        </button>
+      {%- endif -%}
+    {%- endform -%}
+  </div>
+</div>
+
+<script type="application/json" id="{{ form_id }}-config">
+  {
+    "root": {{ routes.root_url | json }},
+    "someValue": {{ section.settings.scope_some | json }},
+    "limit": {{ section.settings.search_limit | json }},
+    "noResults": {{ section.settings.no_results_text | json }},
+    "removeLabel": {{ section.settings.remove_label | json }},
+    "qtyLabel": {{ section.settings.qty_label | json }},
+    "searchError": {{ section.settings.search_error_text | json }}
+  }
+</script>
+<script>
+  (() => {
+    const form = document.getElementById({{ form_id | json }});
+    if (!form) return;
+    const cfgEl = document.getElementById({{ form_id | append: '-config' | json }});
+    const cfg = cfgEl ? JSON.parse(cfgEl.textContent) : {};
+    const root = (cfg.root || '/').replace(/\/$/, '');
+    const $ = (sel) => form.querySelector(sel);
+
+    // Prefill order number from ?order=
+    const orderParam = new URLSearchParams(location.search).get('order');
+    const orderInput = $('input[name="contact[Order number]"]');
+    if (orderParam && orderInput && !orderInput.value) orderInput.value = orderParam;
+
+    const box = $('.eu-withdrawal__items');
+    if (!box) return;
+
+    const selected = [];
+    const list = $('.eu-withdrawal__selected-list');
+    const selectedWrap = $('.eu-withdrawal__selected');
+    const hiddenWrap = $('.eu-withdrawal__item-inputs');
+    const itemError = $('.eu-withdrawal__item-error');
+    const isSome = () => form.querySelector('input[name="contact[Withdrawal scope]"]:checked')?.value === cfg.someValue;
+
+    const sync = () => { box.hidden = !isSome(); if (!isSome()) itemError.hidden = true; };
+    form.addEventListener('change', (e) => { if (e.target.name === 'contact[Withdrawal scope]') sync(); });
+    sync();
+
+    const clampQty = (v) => Math.min(999, Math.max(1, parseInt(v, 10) || 1));
+    const lineText = (it) => {
+      const parts = [it.title + (it.variant && it.variant !== 'Default Title' ? ' — ' + it.variant : '')];
+      parts.push('Qty: ' + it.qty);
+      parts.push('SKU: ' + (it.sku || 'n/a'));
+      parts.push(it.variantId ? 'Variant ID: ' + it.variantId : 'Added manually');
+      return parts.join(' | ');
+    };
+
+    const render = () => {
+      list.innerHTML = '';
+      selected.forEach((it, i) => {
+        const li = document.createElement('li');
+        li.className = 'eu-withdrawal__selected-item';
+        const name = document.createElement('span');
+        name.className = 'eu-withdrawal__selected-name';
+        name.textContent = it.title + (it.variant && it.variant !== 'Default Title' ? ' — ' + it.variant : '') + (it.sku ? ' (' + it.sku + ')' : '');
+        const qty = document.createElement('input');
+        qty.type = 'number'; qty.min = '1'; qty.max = '999'; qty.value = it.qty;
+        qty.className = 'eu-withdrawal__input eu-withdrawal__selected-qty';
+        qty.setAttribute('aria-label', cfg.qtyLabel + ': ' + name.textContent);
+        qty.addEventListener('change', () => { it.qty = clampQty(qty.value); qty.value = it.qty; });
+        const rm = document.createElement('button');
+        rm.type = 'button'; rm.className = 'eu-withdrawal__remove'; rm.textContent = cfg.removeLabel;
+        rm.addEventListener('click', () => { selected.splice(i, 1); render(); });
+        li.append(name, qty, rm);
+        list.appendChild(li);
+      });
+      selectedWrap.hidden = selected.length === 0;
+      if (selected.length) itemError.hidden = true;
+    };
+
+    const addItem = (it) => {
+      const match = it.variantId && selected.find((s) => s.variantId === it.variantId);
+      if (match) match.qty = clampQty(match.qty + it.qty);
+      else selected.push(it);
+      render();
+    };
+
+    // ---- Product search (Shopify predictive search + product .js for SKUs) ----
+    const search = $('.eu-withdrawal__search input[type="search"]');
+    const results = $('.eu-withdrawal__results');
+    const picker = $('.eu-withdrawal__picker');
+    let current = null;
+    let timer;
+
+    const closeResults = () => { results.hidden = true; search?.setAttribute('aria-expanded', 'false'); };
+    const message = (text) => {
+      results.innerHTML = '';
+      const li = document.createElement('li');
+      li.className = 'eu-withdrawal__result-empty';
+      li.textContent = text;
+      results.appendChild(li);
+      results.hidden = false;
+    };
+
+    const choose = async (product) => {
+      closeResults();
+      search.value = '';
+      try {
+        const res = await fetch(root + '/products/' + encodeURIComponent(product.handle) + '.js');
+        if (!res.ok) throw new Error(res.status);
+        current = await res.json();
+      } catch (e) { message(cfg.searchError); return; }
+      picker.hidden = false;
+      picker.querySelector('.eu-withdrawal__picker-title').textContent = current.title;
+      const select = picker.querySelector('.eu-withdrawal__variant');
+      select.innerHTML = '';
+      current.variants.forEach((v) => {
+        const o = document.createElement('option');
+        o.value = v.id;
+        o.textContent = v.title + (v.sku ? ' (' + v.sku + ')' : '');
+        select.appendChild(o);
+      });
+      picker.querySelector('.eu-withdrawal__variant-wrap').hidden = current.variants.length < 2;
+      picker.querySelector('.eu-withdrawal__qty').value = 1;
+      select.focus();
+    };
+
+    if (search) {
+      search.addEventListener('input', () => {
+        clearTimeout(timer);
+        const q = search.value.trim();
+        if (q.length < 2) { closeResults(); return; }
+        timer = setTimeout(async () => {
+          const url = root + '/search/suggest.json?q=' + encodeURIComponent(q) +
+            '&resources[type]=product&resources[limit]=' + (cfg.limit || 8) +
+            '&resources[options][unavailable_products]=last';
+          try {
+            const res = await fetch(url);
+            if (!res.ok) throw new Error(res.status);
+            const data = await res.json();
+            const products = data?.resources?.results?.products || [];
+            if (search.value.trim() !== q) return;
+            if (!products.length) { message(cfg.noResults); search.setAttribute('aria-expanded', 'true'); return; }
+            results.innerHTML = '';
+            products.forEach((p) => {
+              const li = document.createElement('li');
+              li.setAttribute('role', 'option');
+              li.tabIndex = 0;
+              li.className = 'eu-withdrawal__result';
+              if (p.image) {
+                const img = document.createElement('img');
+                img.src = p.image; img.alt = ''; img.width = 40; img.height = 40; img.loading = 'lazy';
+                li.appendChild(img);
+              }
+              const t = document.createElement('span');
+              t.textContent = p.title;
+              li.appendChild(t);
+              li.addEventListener('click', () => choose(p));
+              li.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choose(p); } });
+              results.appendChild(li);
+            });
+            results.hidden = false;
+            search.setAttribute('aria-expanded', 'true');
+          } catch (e) { message(cfg.searchError); }
+        }, 250);
+      });
+      search.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') e.preventDefault();
+        if (e.key === 'ArrowDown') { e.preventDefault(); results.querySelector('[role="option"]')?.focus(); }
+        if (e.key === 'Escape') closeResults();
+      });
+      document.addEventListener('click', (e) => { if (!e.target.closest('.eu-withdrawal__search')) closeResults(); });
+
+      picker.querySelector('.eu-withdrawal__add').addEventListener('click', () => {
+        if (!current) return;
+        const id = Number(picker.querySelector('.eu-withdrawal__variant').value);
+        const v = current.variants.find((x) => x.id === id) || current.variants[0];
+        addItem({
+          title: current.title,
+          variant: v.title,
+          sku: v.sku || '',
+          variantId: v.id,
+          qty: clampQty(picker.querySelector('.eu-withdrawal__qty').value)
+        });
+        picker.hidden = true;
+        current = null;
+        search.focus();
+      });
+    }
+
+    // ---- Manual entry ----
+    const manualAdd = $('.eu-withdrawal__manual-add');
+    manualAdd?.addEventListener('click', () => {
+      const get = (k) => form.querySelector('[data-manual="' + k + '"]');
+      const title = get('title').value.trim();
+      const sku = get('sku').value.trim();
+      if (!title && !sku) { get('title').focus(); return; }
+      addItem({ title: title || sku, variant: get('variant').value.trim(), sku, variantId: null, qty: clampQty(get('qty').value) });
+      ['title', 'variant', 'sku'].forEach((k) => { get(k).value = ''; });
+      get('qty').value = 1;
+      get('title').focus();
+    });
+
+    // ---- Serialize items into contact fields on submit ----
+    form.addEventListener('submit', (e) => {
+      hiddenWrap.innerHTML = '';
+      if (!isSome()) return;
+      if (!selected.length) {
+        e.preventDefault();
+        itemError.hidden = false;
+        (search || form.querySelector('[data-manual="title"]'))?.focus();
+        return;
+      }
+      selected.forEach((it, i) => {
+        const input = document.createElement('input');
+        input.type = 'hidden';
+        input.name = 'contact[Item ' + String(i + 1).padStart(2, '0') + ']';
+        input.value = lineText(it);
+        hiddenWrap.appendChild(input);
+      });
+    });
+  })();
+</script>
+
+<style>
+  .eu-withdrawal { padding: var(--eu-w-pt) 1.5rem var(--eu-w-pb); background: var(--eu-w-bg, transparent); color: var(--eu-w-text, inherit); font-size: var(--eu-w-body-size); text-align: var(--eu-w-align); }
+  .eu-withdrawal__inner { max-width: var(--eu-w-max); margin: 0 auto; }
+  .eu-withdrawal__heading { margin: 0 0 1rem; font-size: var(--eu-w-heading-size); color: inherit; }
+  .eu-withdrawal__intro, .eu-withdrawal__note, .eu-withdrawal__errors { margin-bottom: var(--eu-w-gap); }
+  .eu-withdrawal__note { font-size: 0.875em; opacity: 0.85; }
+  .eu-withdrawal__field { display: flex; flex-direction: column; gap: 0.4rem; margin: 0 0 var(--eu-w-gap); border: 0; padding: 0; text-align: left; }
+  .eu-withdrawal__field > label, .eu-withdrawal__field legend { font-weight: var(--eu-w-label-weight); }
+  .eu-withdrawal__input {
+    width: 100%; box-sizing: border-box; min-height: var(--eu-w-input-height); padding: 0.6rem 0.9rem; font: inherit;
+    color: var(--eu-w-input-text, inherit); background: var(--eu-w-input-bg, transparent);
+    border: var(--eu-w-input-border-width) solid var(--eu-w-input-border, currentColor); border-radius: var(--eu-w-input-radius);
+  }
+  .eu-withdrawal__field > .eu-withdrawal__radio { display: flex; align-items: center; gap: 0.5rem; cursor: pointer; font-weight: 400; }
+  .eu-withdrawal__items { display: flex; flex-direction: column; gap: 1rem; margin-top: 0.75rem; }
+  .eu-withdrawal [hidden] { display: none !important; }
+  .eu-withdrawal__search { position: relative; z-index: 20; isolation: isolate; display: flex; flex-direction: column; gap: 0.4rem; }
+  .eu-withdrawal__results {
+    position: absolute; top: 100%; left: 0; right: 0; z-index: 20; margin: 0.25rem 0 0; padding: 0.25rem; list-style: none;
+    max-height: 320px; overflow-y: auto; background-color: var(--eu-w-dropdown-bg, #ffffff);
+    color: var(--eu-w-dropdown-text, #121212); border: var(--eu-w-input-border-width) solid var(--eu-w-input-border, currentColor);
+    border-radius: var(--eu-w-input-radius); box-shadow: 0 8px 24px rgb(0 0 0 / 0.12);
+  }
+  #shopify-section-{{ section.id }} .eu-withdrawal .eu-withdrawal__results {
+    background: var(--eu-w-dropdown-bg, #ffffff) !important; color: var(--eu-w-dropdown-text, #121212) !important; opacity: 1 !important;
+  }
+  #shopify-section-{{ section.id }} .eu-withdrawal .eu-withdrawal__results > li { background-color: var(--eu-w-dropdown-bg, #ffffff); color: inherit; }
+  .eu-withdrawal__result { display: flex; align-items: center; gap: 0.75rem; padding: 0.5rem; cursor: pointer; border-radius: calc(var(--eu-w-input-radius) / 2); }
+  #shopify-section-{{ section.id }} .eu-withdrawal .eu-withdrawal__results > .eu-withdrawal__result:hover,
+  #shopify-section-{{ section.id }} .eu-withdrawal .eu-withdrawal__results > .eu-withdrawal__result:focus { background-image: linear-gradient(rgb(0 0 0 / 0.06), rgb(0 0 0 / 0.06)); outline: none; }
+  .eu-withdrawal__result img { width: 40px; height: 40px; object-fit: cover; border-radius: 4px; flex: none; }
+  .eu-withdrawal__result-empty { padding: 0.5rem; opacity: 0.75; }
+  .eu-withdrawal__picker { display: flex; flex-direction: column; gap: 0.5rem; padding-top: 0.5rem; }
+  .eu-withdrawal__picker-title { margin: 0; font-weight: var(--eu-w-label-weight); }
+  .eu-withdrawal__row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.75rem; }
+  .eu-withdrawal__row label, .eu-withdrawal__manual-grid label { display: flex; flex-direction: column; gap: 0.3rem; }
+  .eu-withdrawal__variant-wrap { flex: 1 1 200px; }
+  .eu-withdrawal__qty-wrap { width: 90px; }
+  .eu-withdrawal__add, .eu-withdrawal__manual-add { min-height: var(--eu-w-input-height); padding-inline: 1.25rem; cursor: pointer; border-radius: var(--eu-w-button-radius); }
+  .eu-withdrawal__manual summary { cursor: pointer; text-decoration: underline; }
+  .eu-withdrawal__manual-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin: 0.75rem 0; }
+  .eu-withdrawal__selected-label { margin: 0 0 0.5rem; font-weight: var(--eu-w-label-weight); }
+  .eu-withdrawal__selected-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.5rem; }
+  .eu-withdrawal__selected-item { display: flex; align-items: center; gap: 0.75rem; padding: 0.5rem 0.75rem; border: var(--eu-w-input-border-width) solid var(--eu-w-input-border, currentColor); border-radius: var(--eu-w-input-radius); }
+  .eu-withdrawal__selected-name { flex: 1; }
+  .eu-withdrawal__selected-qty { width: 72px; min-height: 0; padding: 0.35rem 0.5rem; }
+  .eu-withdrawal__remove { background: none; border: 0; padding: 0; color: inherit; text-decoration: underline; cursor: pointer; font: inherit; }
+  .eu-withdrawal__item-error { color: var(--eu-w-error, #b00020); margin: 0; }
+  @media (max-width: 749px) { .eu-withdrawal__manual-grid { grid-template-columns: 1fr; } }
+  .eu-withdrawal__help { opacity: 0.75; }
+  .eu-withdrawal__submit {
+    min-height: var(--eu-w-button-height); padding-inline: 2.5rem; font-weight: 700; cursor: pointer; border-radius: var(--eu-w-button-radius);
+    {%- if section.settings.button_bg != blank %} background: var(--eu-w-button-bg); border-color: var(--eu-w-button-bg);{% endif %}
+    {%- if section.settings.button_text != blank %} color: var(--eu-w-button-text);{% endif %}
+  }
+  .eu-withdrawal__success { padding: {% if section.settings.success_bg != blank %}1.5rem{% else %}0{% endif %}; background: var(--eu-w-success-bg, transparent); border-radius: var(--eu-w-input-radius); }
+  .eu-withdrawal__timestamp { margin-top: 1rem; }
+  @media (max-width: 749px) { .eu-withdrawal__submit { width: {% if section.settings.button_full_mobile %}100%{% else %}auto{% endif %}; } }
+  @media (min-width: 750px) { .eu-withdrawal__submit { width: {% if section.settings.button_full_desktop %}100%{% else %}auto{% endif %}; } }
+</style>
+
+{% schema %}
+{
+  "name": "EU withdrawal form",
+  "tag": "section",
+  "class": "section-eu-withdrawal",
+  "settings": [
+    { "type": "header", "content": "Content" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Withdraw from contract" },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "Heading tag",
+      "options": [
+        { "value": "h1", "label": "H1" },
+        { "value": "h2", "label": "H2" },
+        { "value": "h3", "label": "H3" }
+      ],
+      "default": "h1"
+    },
+    {
+      "type": "richtext",
+      "id": "intro",
+      "label": "Intro text",
+      "default": "<p>You can withdraw from your purchase within 14 days of receiving your order, without giving a reason. Fill in the details below and select Confirm withdrawal. We'll email you an acknowledgement of receipt straight away.</p>"
+    },
+    {
+      "type": "textarea",
+      "id": "statement_text",
+      "label": "Withdrawal statement",
+      "info": "Sent with every request as the customer's withdrawal statement. Not shown on the page.",
+      "default": "I hereby give notice that I withdraw from my contract of sale for the goods identified in this request."
+    },
+    {
+      "type": "richtext",
+      "id": "legal_note",
+      "label": "Note above confirm button",
+      "default": "<p>Selecting Confirm withdrawal sends your withdrawal statement to us. Return instructions will follow by email.</p>"
+    },
+    { "type": "header", "content": "Fields" },
+    { "type": "text", "id": "required_marker", "label": "Required field marker", "default": " *" },
+    { "type": "text", "id": "name_label", "label": "Name label", "default": "Full name" },
+    { "type": "text", "id": "name_placeholder", "label": "Name placeholder" },
+    { "type": "text", "id": "email_label", "label": "Email label", "default": "Email" },
+    { "type": "text", "id": "email_placeholder", "label": "Email placeholder" },
+    { "type": "text", "id": "email_help", "label": "Email help text", "default": "We'll send your confirmation of withdrawal to this address." },
+    { "type": "text", "id": "order_label", "label": "Order label", "default": "Order number" },
+    { "type": "text", "id": "order_placeholder", "label": "Order placeholder", "default": "e.g. #1001" },
+    { "type": "text", "id": "order_help", "label": "Order help text", "default": "You'll find it in your order confirmation email." },
+    { "type": "checkbox", "id": "show_scope", "label": "Show whole order / some items choice", "default": true },
+    { "type": "text", "id": "scope_label", "label": "Scope label", "default": "What are you withdrawing from?" },
+    { "type": "text", "id": "scope_all", "label": "Whole order option", "default": "The whole order" },
+    { "type": "text", "id": "scope_some", "label": "Some items option", "default": "Only some items" },
+    { "type": "header", "content": "Item picker" },
+    { "type": "checkbox", "id": "show_search", "label": "Let customers search your products", "default": true },
+    { "type": "text", "id": "search_label", "label": "Search label", "default": "Search for the items you're withdrawing" },
+    { "type": "text", "id": "search_placeholder", "label": "Search placeholder", "default": "Product name or SKU" },
+    { "type": "range", "id": "search_limit", "label": "Search results shown", "min": 3, "max": 10, "step": 1, "default": 8 },
+    { "type": "text", "id": "no_results_text", "label": "No results text", "default": "No matching products. Add the item manually below." },
+    { "type": "text", "id": "search_error_text", "label": "Search error text", "default": "Search isn't available right now. Add the item manually below." },
+    { "type": "text", "id": "variant_label", "label": "Variant label", "default": "Size / option" },
+    { "type": "text", "id": "qty_label", "label": "Quantity label", "default": "Qty" },
+    { "type": "text", "id": "add_label", "label": "Add button label", "default": "Add item" },
+    { "type": "text", "id": "manual_toggle_label", "label": "Manual entry link", "default": "Can't find it? Add an item manually" },
+    { "type": "text", "id": "manual_title_label", "label": "Manual product label", "default": "Product name" },
+    { "type": "text", "id": "manual_variant_label", "label": "Manual variant label", "default": "Size / option" },
+    { "type": "text", "id": "manual_sku_label", "label": "Manual SKU label", "default": "SKU (if known)" },
+    { "type": "text", "id": "selected_label", "label": "Selected items heading", "default": "Items you're withdrawing" },
+    { "type": "text", "id": "remove_label", "label": "Remove label", "default": "Remove" },
+    { "type": "text", "id": "empty_items_error", "label": "No items error", "default": "Add at least one item, or choose the whole order." },
+    {
+      "type": "text",
+      "id": "secondary_button_class",
+      "label": "Add button CSS class",
+      "default": "button button--secondary"
+    },
+    { "type": "color", "id": "dropdown_bg", "label": "Search results background", "default": "#ffffff" },
+    { "type": "color", "id": "dropdown_text", "label": "Search results text", "default": "#121212" },
+    { "type": "color", "id": "error_color", "label": "Error text" },
+    { "type": "checkbox", "id": "show_comments", "label": "Show optional comments field", "default": false },
+    { "type": "text", "id": "comments_label", "label": "Comments label", "default": "Anything else? (optional)" },
+    { "type": "header", "content": "Button" },
+    {
+      "type": "text",
+      "id": "confirm_label",
+      "label": "Confirm button label",
+      "info": "Must stay \"Confirm withdrawal\" or an equally clear phrase in the page language.",
+      "default": "Confirm withdrawal"
+    },
+    {
+      "type": "text",
+      "id": "button_class",
+      "label": "Button CSS class",
+      "info": "Use your theme's button class to match its style, e.g. button or button button--secondary.",
+      "default": "button"
+    },
+    { "type": "color", "id": "button_bg", "label": "Button background", "info": "Leave blank to use the theme button." },
+    { "type": "color", "id": "button_text", "label": "Button text" },
+    { "type": "range", "id": "button_radius", "label": "Button corner radius", "min": 0, "max": 40, "step": 1, "unit": "px", "default": 4 },
+    { "type": "range", "id": "button_height", "label": "Button height", "min": 36, "max": 72, "step": 2, "unit": "px", "default": 48 },
+    { "type": "checkbox", "id": "button_full_mobile", "label": "Full width on mobile", "default": true },
+    { "type": "checkbox", "id": "button_full_desktop", "label": "Full width on desktop", "default": false },
+    { "type": "header", "content": "After submit" },
+    { "type": "text", "id": "success_heading", "label": "Success heading", "default": "Withdrawal request received" },
+    {
+      "type": "richtext",
+      "id": "success_text",
+      "label": "Success text",
+      "default": "<p>Thanks. We've received your withdrawal request and emailed you an acknowledgement with a copy of your request. Return instructions will follow.</p>"
+    },
+    { "type": "checkbox", "id": "show_timestamp", "label": "Show received date and time", "default": true },
+    { "type": "text", "id": "received_label", "label": "Received label", "default": "Received:" },
+    {
+      "type": "text",
+      "id": "date_format",
+      "label": "Date format",
+      "info": "Liquid strftime format, e.g. %d/%m/%Y %H:%M %Z",
+      "default": "%Y-%m-%d %H:%M %Z"
+    },
+    { "type": "color", "id": "success_bg", "label": "Success box background" },
+    { "type": "header", "content": "Colors" },
+    { "type": "paragraph", "content": "Leave any color blank to use your theme's colors." },
+    { "type": "color", "id": "background_color", "label": "Background" },
+    { "type": "color", "id": "text_color", "label": "Text" },
+    { "type": "color", "id": "input_bg", "label": "Input background" },
+    { "type": "color", "id": "input_text", "label": "Input text" },
+    { "type": "color", "id": "input_border", "label": "Input border" },
+    { "type": "header", "content": "Typography" },
+    { "type": "range", "id": "heading_size", "label": "Heading size", "min": 16, "max": 64, "step": 1, "unit": "px", "default": 32 },
+    { "type": "range", "id": "body_size", "label": "Body text size", "min": 12, "max": 22, "step": 1, "unit": "px", "default": 16 },
+    {
+      "type": "select",
+      "id": "label_weight",
+      "label": "Label weight",
+      "options": [
+        { "value": "400", "label": "Regular" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semibold" },
+        { "value": "700", "label": "Bold" }
+      ],
+      "default": "600"
+    },
+    {
+      "type": "select",
+      "id": "text_align",
+      "label": "Heading and intro alignment",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" }
+      ],
+      "default": "left"
+    },
+    { "type": "header", "content": "Inputs" },
+    { "type": "range", "id": "input_radius", "label": "Corner radius", "min": 0, "max": 30, "step": 1, "unit": "px", "default": 4 },
+    { "type": "range", "id": "input_border_width", "label": "Border width", "min": 0, "max": 4, "step": 1, "unit": "px", "default": 1 },
+    { "type": "range", "id": "input_height", "label": "Height", "min": 36, "max": 64, "step": 2, "unit": "px", "default": 46 },
+    { "type": "header", "content": "Layout" },
+    { "type": "range", "id": "max_width", "label": "Max width", "min": 400, "max": 1200, "step": 20, "unit": "px", "default": 640 },
+    { "type": "range", "id": "field_gap", "label": "Space between fields", "min": 8, "max": 40, "step": 2, "unit": "px", "default": 20 },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 40 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 40 },
+    { "type": "header", "content": "Helpdesk routing" },
+    {
+      "type": "text",
+      "id": "request_type",
+      "label": "Request type tag",
+      "info": "Your Gorgias rule matches on this exact text. Keep it the same on every store.",
+      "default": "EU WITHDRAWAL REQUEST"
+    }
+  ],
+  "presets": [{ "name": "EU withdrawal form" }]
+}
+{% endschema %}
