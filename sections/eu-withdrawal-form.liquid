@@ -28,8 +28,8 @@
     --eu-w-button-height: {{ section.settings.button_height }}px;
     {%- if section.settings.text_color != blank %}--eu-w-text: {{ section.settings.text_color }};{% endif %}
     {%- if section.settings.background_color != blank %}--eu-w-bg: {{ section.settings.background_color }};{% endif %}
-    {%- if section.settings.input_bg != blank %}--eu-w-input-bg: {{ section.settings.input_bg }};{% endif %}
-    {%- if section.settings.input_text != blank %}--eu-w-input-text: {{ section.settings.input_text }};{% endif %}
+    {%- if section.settings.input_bg != blank and section.settings.input_bg.alpha > 0 %}--eu-w-input-bg: {{ section.settings.input_bg }};{% endif %}
+    {%- if section.settings.input_text != blank and section.settings.input_text.alpha > 0 %}--eu-w-input-text: {{ section.settings.input_text }};{% endif %}
     {%- if section.settings.input_border != blank %}--eu-w-input-border: {{ section.settings.input_border }};{% endif %}
     {%- if section.settings.button_bg != blank %}--eu-w-button-bg: {{ section.settings.button_bg }};{% endif %}
     {%- if section.settings.button_text != blank %}--eu-w-button-text: {{ section.settings.button_text }};{% endif %}
@@ -448,8 +448,19 @@
   .eu-withdrawal__field > label, .eu-withdrawal__field legend { font-weight: var(--eu-w-label-weight); }
   .eu-withdrawal__input {
     width: 100%; box-sizing: border-box; min-height: var(--eu-w-input-height); padding: 0.6rem 0.9rem; font: inherit;
-    color: var(--eu-w-input-text, inherit); background: var(--eu-w-input-bg, transparent);
+    color: var(--eu-w-input-text, #121212); background: var(--eu-w-input-bg, #ffffff);
     border: var(--eu-w-input-border-width) solid var(--eu-w-input-border, currentColor); border-radius: var(--eu-w-input-radius);
+  }
+  #shopify-section-{{ section.id }} .eu-withdrawal .eu-withdrawal__input {
+    background-color: var(--eu-w-input-bg, #ffffff) !important; background-image: none !important;
+    color: var(--eu-w-input-text, #121212) !important; -webkit-text-fill-color: var(--eu-w-input-text, #121212) !important;
+    caret-color: var(--eu-w-input-text, #121212); opacity: 1 !important;
+  }
+  #shopify-section-{{ section.id }} .eu-withdrawal .eu-withdrawal__input::placeholder {
+    color: var(--eu-w-input-text, #121212) !important; -webkit-text-fill-color: var(--eu-w-input-text, #121212) !important; opacity: 0.5 !important;
+  }
+  #shopify-section-{{ section.id }} .eu-withdrawal .eu-withdrawal__input:-webkit-autofill {
+    -webkit-box-shadow: 0 0 0 1000px var(--eu-w-input-bg, #ffffff) inset !important;
   }
   .eu-withdrawal__field > .eu-withdrawal__radio { display: flex; align-items: center; gap: 0.5rem; cursor: pointer; font-weight: 400; }
   .eu-withdrawal__items { display: flex; flex-direction: column; gap: 1rem; margin-top: 0.75rem; }
@@ -631,8 +642,8 @@
     { "type": "paragraph", "content": "Leave any color blank to use your theme's colors." },
     { "type": "color", "id": "background_color", "label": "Background" },
     { "type": "color", "id": "text_color", "label": "Text" },
-    { "type": "color", "id": "input_bg", "label": "Input background" },
-    { "type": "color", "id": "input_text", "label": "Input text" },
+    { "type": "color", "id": "input_bg", "label": "Input background", "default": "#ffffff" },
+    { "type": "color", "id": "input_text", "label": "Input text", "default": "#121212" },
     { "type": "color", "id": "input_border", "label": "Input border" },
     { "type": "header", "content": "Typography" },
     { "type": "range", "id": "heading_size", "label": "Heading size", "min": 16, "max": 64, "step": 1, "unit": "px", "default": 32 },
