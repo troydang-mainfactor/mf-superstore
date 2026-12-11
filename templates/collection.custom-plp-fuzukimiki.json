@@ -15,25 +15,29 @@
         "ann_1": {
           "type": "announcement",
           "settings": {
-            "text": "Drop 01 · Summer Fireworks is live"
+            "text": "Drop 01 · Summer Fireworks is live",
+            "url": ""
           }
         },
         "ann_2": {
           "type": "announcement",
           "settings": {
-            "text": "Free sticker with every order"
+            "text": "Free sticker with every order",
+            "url": ""
           }
         },
         "ann_3": {
           "type": "announcement",
           "settings": {
-            "text": "Miki plushie coming soon"
+            "text": "Miki plushie coming soon",
+            "url": ""
           }
         },
         "ann_4": {
           "type": "announcement",
           "settings": {
-            "text": "Ships worldwide"
+            "text": "Ships worldwide",
+            "url": ""
           }
         },
         "nav_all": {
@@ -41,6 +45,7 @@
           "settings": {
             "label": "Shop all",
             "url": "#shop",
+            "tag": "",
             "highlight": true
           }
         },
@@ -49,6 +54,7 @@
           "settings": {
             "label": "Pins",
             "url": "#pins",
+            "tag": "",
             "highlight": false
           }
         },
@@ -57,6 +63,7 @@
           "settings": {
             "label": "Standee",
             "url": "#standee",
+            "tag": "",
             "highlight": false
           }
         },
@@ -83,16 +90,17 @@
       "settings": {
         "logo": "shopify://shop_images/fuzuki_7e9d2773-168d-48d6-b2fd-64be48c7344f.png",
         "brand_name": "Fuzuki Miki",
+        "logo_link": "",
         "desktop_logo_width": 380,
         "mobile_logo_width": 200,
         "animate_logo": true,
-        "color_pink": "#FF7EB6",
-        "color_pink_hot": "#FF4F9A",
-        "color_lime": "#C4EB5E",
-        "color_purple": "#8B7BE8",
-        "color_ink": "#3B2E7E",
-        "color_lavender": "#E9DEFF",
-        "color_butter": "#FFF1A8",
+        "color_pink": "#ff7eb6",
+        "color_pink_hot": "#ff4f9a",
+        "color_lime": "#c4eb5e",
+        "color_purple": "#8b7be8",
+        "color_ink": "#3b2e7e",
+        "color_lavender": "#e9deff",
+        "color_butter": "#fff1a8",
         "announce_speed": 28,
         "hide_theme_footer": true,
         "strings_json": "{\"add\":\"Add to bag\",\"meta\":\"Ships worldwide · Official merch\"}"
@@ -150,9 +158,9 @@
         "w3"
       ],
       "settings": {
-        "ribbon_bg": "#C4EB5E",
-        "section_bg": "#FF7EB6",
-        "tilt": -2,
+        "ribbon_bg": "#c4eb5e",
+        "section_bg": "#ff7eb6",
+        "tilt": 0,
         "speed": 30,
         "separator": "✦"
       }
@@ -173,7 +181,7 @@
         "product_template": "custom-pdp-fuzukimiki",
         "empty_text": "New drops coming soon!",
         "anchor": "shop",
-        "section_bg": "#FF7EB6"
+        "section_bg": "#ff7eb6"
       }
     },
     "pins": {
@@ -182,29 +190,33 @@
         "pin_0": {
           "type": "bubble",
           "settings": {
+            "image": "shopify://shop_images/fuzuki-miki-miki-enamel-pin-01-front.jpg",
             "caption": "Miki",
-            "image": "shopify://shop_images/fuzuki-miki-miki-enamel-pin-01-front.jpg"
+            "link": ""
           }
         },
         "pin_1": {
           "type": "bubble",
           "settings": {
+            "image": "shopify://shop_images/fuzuki-miki-pink-bow-enamel-pin-01-front.jpg",
             "caption": "Pink Bow",
-            "image": "shopify://shop_images/fuzuki-miki-pink-bow-enamel-pin-01-front.jpg"
+            "link": ""
           }
         },
         "pin_2": {
           "type": "bubble",
           "settings": {
+            "image": "shopify://shop_images/fuzuki-miki-glorb-enamel-pin-01-front.jpg",
             "caption": "Glorb",
-            "image": "shopify://shop_images/fuzuki-miki-glorb-enamel-pin-01-front.jpg"
+            "link": ""
           }
         },
         "pin_3": {
           "type": "bubble",
           "settings": {
+            "image": "shopify://shop_images/fuzuki-miki-rose-enamel-pin-01-front.jpg",
             "caption": "Rose",
-            "image": "shopify://shop_images/fuzuki-miki-rose-enamel-pin-01-front.jpg"
+            "link": ""
           }
         }
       },
@@ -215,7 +227,8 @@
         "pin_3"
       ],
       "settings": {
-        "section_bg": "#C4EB5E",
+        "section_bg": "#c4eb5e",
+        "gradient_bg": "",
         "text_tone": "dark",
         "wave_top": true,
         "show_stars": false,
@@ -223,22 +236,27 @@
         "anchor": "pins",
         "heading": "Collect|all 4",
         "text": "<p>1.25″ glossy epoxy on black metal with a butterfly clutch. One for every corner of the stream.</p>",
+        "chips": "",
+        "placeholder_label": "Photo coming soon",
         "animate_media": true,
+        "sticker_text": "",
         "button_label": "Get the set",
+        "button_link": "",
+        "product": "pins-bundle-fuzuki-miki",
         "show_price": true,
         "product_template": "custom-pdp-fuzukimiki",
         "button_style": "pink",
         "show_signup": false,
         "signup_button": "Notify me",
         "signup_tag": "fuzuki-alerts",
-        "signup_success": "You're on the list! ✦",
-        "product": "pins-bundle-fuzuki-miki"
+        "signup_success": "You're on the list! ✦"
       }
     },
     "plushie": {
       "type": "fuzuki-feature",
       "settings": {
-        "section_bg": "#8B7BE8",
+        "section_bg": "#8b7be8",
+        "gradient_bg": "",
         "text_tone": "light",
         "wave_top": true,
         "show_stars": false,
@@ -246,9 +264,13 @@
         "anchor": "plushie",
         "heading": "Miki plushie|is coming",
         "text": "<p>Super soft, huggable and currently in production. Get on the list and we’ll email you the second pre-orders open.</p>",
+        "chips": "",
         "placeholder_label": "Placeholder · swap for plushie photo",
         "animate_media": true,
         "sticker_text": "In production",
+        "button_label": "Shop now",
+        "button_link": "",
+        "product": "",
         "show_price": true,
         "product_template": "custom-pdp-fuzukimiki",
         "button_style": "butter",
@@ -261,7 +283,7 @@
     "standee": {
       "type": "fuzuki-feature",
       "settings": {
-        "section_bg": "#2B3270",
+        "section_bg": "#2b3270",
         "gradient_bg": "linear-gradient(180deg, #2B3270 0%, #4D4C9E 70%, #6A5FB8 100%)",
         "text_tone": "light",
         "wave_top": true,
@@ -271,17 +293,20 @@
         "heading": "Fireworks|on your desk",
         "text": "<p>Layered acrylic standee: Miki with sparklers, Glorb on the cooler and a beach ball that stands on its own.</p>",
         "chips": "Acrylic, Printed both sides, Drop 01 only",
-        "image": "shopify://shop_images/stand_1_1.png",
+        "image": "shopify://shop_images/19_turntable_360.gif",
+        "placeholder_label": "Photo coming soon",
         "animate_media": true,
+        "sticker_text": "",
         "button_label": "Add the standee",
+        "button_link": "",
+        "product": "standee-fuzuki-miki",
         "show_price": true,
         "product_template": "custom-pdp-fuzukimiki",
         "button_style": "butter",
         "show_signup": false,
         "signup_button": "Notify me",
         "signup_tag": "fuzuki-alerts",
-        "signup_success": "You're on the list! ✦",
-        "product": "standee-fuzuki-miki"
+        "signup_success": "You're on the list! ✦"
       }
     },
     "faq": {
@@ -325,7 +350,7 @@
       "settings": {
         "heading": "Good|to know",
         "open_first": true,
-        "section_bg": "#FF7EB6",
+        "section_bg": "#ff7eb6",
         "wave_top": true
       }
     },
@@ -364,8 +389,13 @@
         "brand_name": "Fuzuki Miki",
         "logo_width": 190,
         "animate_logo": true,
+        "social_youtube": "",
+        "social_twitch": "",
+        "social_x": "",
+        "social_instagram": "",
+        "social_tiktok": "",
         "credit": "Powered by <b>Mainfactor</b>",
-        "section_bg": "#FF7EB6"
+        "section_bg": "#ff7eb6"
       }
     }
   },
