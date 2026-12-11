@@ -97,7 +97,7 @@
         "title": "",
         "home_featured_products": "the-wild-things-apparel",
         "per_row": 3,
-        "rows": 2,
+        "rows": 4,
         "mobile_scrollable": false,
         "view_all": false,
         "divider": false
@@ -203,7 +203,7 @@
         "ai_gen_block_a0b8580_peTyWB"
       ],
       "custom_css": [
-        "p, input, input::placeholder, button {font-family: 'Nowduke-Regular', sans-serif !important;}"
+        "p,input,input::placeholder,button {font-family: \"Nowduke-Regular\", sans-serif !important;}"
       ],
       "name": "Newsletter signup",
       "settings": {}
