@@ -234,8 +234,8 @@
         "show_stars": false,
         "media_side": "right",
         "anchor": "pins",
-        "heading": "Collect|all 4",
-        "text": "<p>1.25″ glossy epoxy on black metal with a butterfly clutch. One for every corner of the stream.</p>",
+        "heading": "Collect|all 4 pins",
+        "text": "<p>UV printed pins. 1.25\"</p>",
         "chips": "",
         "placeholder_label": "Photo coming soon",
         "animate_media": true,
@@ -254,6 +254,7 @@
     },
     "plushie": {
       "type": "fuzuki-feature",
+      "disabled": true,
       "settings": {
         "section_bg": "#8b7be8",
         "gradient_bg": "",
@@ -293,7 +294,7 @@
         "heading": "Fireworks|on your desk",
         "text": "<p>Layered acrylic standee: Miki with sparklers, Glorp on the cooler and a beach ball that stands on its own.</p>",
         "chips": "Acrylic, Printed both sides, Drop 01 only",
-        "image": "shopify://shop_images/stand_1_1.png",
+        "image": "shopify://shop_images/19_turntable_360.gif",
         "placeholder_label": "Photo coming soon",
         "animate_media": true,
         "sticker_text": "",
