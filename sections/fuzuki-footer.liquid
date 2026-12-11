@@ -13,8 +13,8 @@
         {%- endif -%}
       </a>
       <nav class="fz-footer__links" aria-label="Footer">
-        {%- for block in section.blocks -%}
-          <a href="{{ block.settings.url | default: '#' }}" {{ block.shopify_attributes }}>{{ block.settings.label }}</a>
+        {%- for link in s.menu.links -%}
+          <a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title }}</a>
         {%- endfor -%}
       </nav>
       <div class="fz-footer__social">
@@ -42,6 +42,7 @@
     { "type": "text", "id": "brand_name", "label": "Brand name", "default": "Fuzuki Miki" },
     { "type": "range", "id": "logo_width", "label": "Logo width", "min": 100, "max": 300, "step": 10, "unit": "px", "default": 190 },
     { "type": "checkbox", "id": "animate_logo", "label": "Gently bob the logo", "default": true },
+    { "type": "link_list", "id": "menu", "label": "Footer menu", "info": "Create or edit menus in Online Store > Navigation." },
     { "type": "url", "id": "social_youtube", "label": "YouTube" },
     { "type": "url", "id": "social_twitch", "label": "Twitch" },
     { "type": "url", "id": "social_x", "label": "X" },
@@ -49,17 +50,6 @@
     { "type": "url", "id": "social_tiktok", "label": "TikTok" },
     { "type": "inline_richtext", "id": "credit", "label": "Credit line", "default": "Powered by <b>Mainfactor</b>" },
     { "type": "color", "id": "section_bg", "label": "Background behind footer", "default": "#FF7EB6" }
-  ],
-  "blocks": [
-    {
-      "type": "link",
-      "name": "Link",
-      "settings": [
-        { "type": "text", "id": "label", "label": "Label", "default": "Shipping & returns" },
-        { "type": "text", "id": "url", "label": "Link", "info": "A full URL or a path like /pages/contact" }
-      ]
-    }
-  ],
-  "max_blocks": 8
+  ]
 }
 {% endschema %}

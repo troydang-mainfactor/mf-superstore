@@ -95,7 +95,7 @@
 .fz-header__side { display: flex; gap: 10px; padding-top: 8px; }
 .fz-header__side--right { justify-content: flex-end; }
 .fz-header__logo { display: inline-block; text-decoration: none; }
-.fz-header__logo img { width: var(--fz-logo-w, 380px); height: auto; }
+.fz-header__logo img { display: block; width: var(--fz-logo-w, 380px); max-width: 100%; height: auto; }
 .fz-header__logo-text { font-family: var(--fz-display); font-weight: 700; font-size: 48px; }
 .fz-header__nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
 .fz-header__nav .fz-pill em { font-style: normal; color: var(--fz-pink-hot); }
@@ -247,8 +247,9 @@
 .fz-bubble { margin: 0; text-align: center; }
 .fz-bubble:nth-child(odd) { rotate: -4deg; }
 .fz-bubble:nth-child(even) { rotate: 5deg; translate: 0 24px; }
+.fz-bubble > a { display: block; }
 .fz-bubble img, .fz-bubble .fz-bubble__empty {
-  width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 50%; border: 5px solid #fff; background: #fff;
+  display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 50%; border: 5px solid #fff; background: #fff;
   box-shadow: 0 0 0 3px var(--fz-ink), 0 9px 0 3px var(--fz-ink);
 }
 .fz-bubble:nth-child(2) img { animation-delay: .4s; } .fz-bubble:nth-child(3) img { animation-delay: .8s; } .fz-bubble:nth-child(4) img { animation-delay: 1.2s; }

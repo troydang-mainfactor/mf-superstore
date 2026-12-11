@@ -331,41 +331,14 @@
     },
     "footer": {
       "type": "fuzuki-footer",
-      "blocks": {
-        "link_1": {
-          "type": "link",
-          "settings": {
-            "label": "Shipping & returns",
-            "url": "/policies/shipping-policy"
-          }
-        },
-        "link_2": {
-          "type": "link",
-          "settings": {
-            "label": "Refund policy",
-            "url": "/policies/refund-policy"
-          }
-        },
-        "link_3": {
-          "type": "link",
-          "settings": {
-            "label": "Contact",
-            "url": "/pages/contact"
-          }
-        }
-      },
-      "block_order": [
-        "link_1",
-        "link_2",
-        "link_3"
-      ],
       "settings": {
         "logo": "shopify://shop_images/fuzuki_7e9d2773-168d-48d6-b2fd-64be48c7344f.png",
         "brand_name": "Fuzuki Miki",
         "logo_width": 190,
         "animate_logo": true,
         "credit": "Powered by <b>Mainfactor</b>",
-        "section_bg": "#FF7EB6"
+        "section_bg": "#FF7EB6",
+        "menu": "fuzuki-miki-footer"
       }
     }
   },
