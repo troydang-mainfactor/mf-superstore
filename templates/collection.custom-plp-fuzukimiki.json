@@ -113,13 +113,13 @@
         "focal": "50% 50%",
         "height": 620,
         "mobile_height": 480,
-        "heading": "Summer|Fireworks",
+        "heading": "NEW MERCH",
         "text": "<p>Enamel pins, a galaxy tee and a fireworks-night standee. Small batch, while it lasts.</p>",
         "button_label": "Shop the drop",
         "button_link": "#shop",
         "button2_label": "Collect all 4 pins",
         "button2_link": "#pins",
-        "sticker_text": "Drop 01 out now!",
+        "sticker_text": "",
         "show_stars": true
       }
     },
@@ -173,13 +173,13 @@
         "layout": "grid",
         "columns": 4,
         "image_ratio": "square",
-        "show_filters": true,
+        "show_filters": false,
         "show_type": true,
         "hover_image": true,
         "per_page": 48,
         "hidden_tag": "fuzuki-hidden",
         "product_template": "custom-pdp-fuzukimiki",
-        "empty_text": "New drops coming soon!",
+        "empty_text": "",
         "anchor": "shop",
         "section_bg": "#ff7eb6"
       }
@@ -358,6 +358,20 @@
     "footer": {
       "type": "fuzuki-footer",
       "blocks": {
+        "link_NxpKtG": {
+          "type": "link",
+          "settings": {
+            "label": "Shipping & returns",
+            "url": ""
+          }
+        },
+        "link_4WV6nj": {
+          "type": "link",
+          "settings": {
+            "label": "Shipping & returns",
+            "url": ""
+          }
+        },
         "link_1": {
           "type": "link",
           "settings": {
@@ -381,6 +395,8 @@
         }
       },
       "block_order": [
+        "link_NxpKtG",
+        "link_4WV6nj",
         "link_1",
         "link_2",
         "link_3"
@@ -395,7 +411,7 @@
         "social_x": "",
         "social_instagram": "",
         "social_tiktok": "",
-        "credit": "Powered by <b>Mainfactor</b>",
+        "credit": "Powered by <strong>Mainfactor</strong>",
         "section_bg": "#ff7eb6"
       }
     }
