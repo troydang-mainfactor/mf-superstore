@@ -1,0 +1,5 @@
+{%- comment -%}
+  Fuzuki Miki only. Decorative twinkling star.
+  Usage: render 'fuzuki-twinkle', style: 'left: 40%; top: 10%;', color: 'var(--fz-butter)', size: 28, delay: 0.8
+{%- endcomment -%}
+<svg class="fz-twinkle" style="{{ style }} animation-delay: {{ delay | default: 0 }}s;" width="{{ size | default: 26 }}" height="{{ size | default: 26 }}" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="{{ color | default: 'var(--fz-butter)' }}"/></svg>

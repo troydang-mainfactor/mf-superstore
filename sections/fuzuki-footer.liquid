@@ -1,0 +1,65 @@
+{%- comment -%}
+  Fuzuki Miki footer. Fuzuki templates only.
+{%- endcomment -%}
+{%- assign s = section.settings -%}
+<footer class="fz fz-footer" style="--fz-section-bg: {{ s.section_bg }}; --fz-footer-logo-w: {{ s.logo_width }}px;">
+  <div class="fz-footer__inner">
+    <div class="fz-footer__row">
+      <a href="{{ routes.root_url }}" class="fz-footer__logo{% if s.animate_logo %} fz-bob{% endif %}" aria-label="{{ s.brand_name }} home">
+        {%- if s.logo != blank -%}
+          {{ s.logo | image_url: width: 500 | image_tag: loading: 'lazy', widths: '250, 500', sizes: '200px', alt: s.brand_name }}
+        {%- else -%}
+          <span class="fz-h" style="font-size: 30px;">{{ s.brand_name }}</span>
+        {%- endif -%}
+      </a>
+      <nav class="fz-footer__links" aria-label="Footer">
+        {%- for block in section.blocks -%}
+          <a href="{{ block.settings.url | default: '#' }}" {{ block.shopify_attributes }}>{{ block.settings.label }}</a>
+        {%- endfor -%}
+      </nav>
+      <div class="fz-footer__social">
+        {%- assign socials = 'youtube,twitch,x,instagram,tiktok' | split: ',' -%}
+        {%- for name in socials -%}
+          {%- assign key = 'social_' | append: name -%}
+          {%- if s[key] != blank -%}
+            <a href="{{ s[key] }}" class="fz-icon" target="_blank" rel="noopener" aria-label="{{ name | capitalize }}">{% render 'fuzuki-icon', name: name %}</a>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+    <p class="fz-footer__bottom">
+      <span>&copy; {{ 'now' | date: '%Y' }} {{ s.brand_name }}</span>
+      {%- if s.credit != blank -%}<span>{{ s.credit }}</span>{%- endif -%}
+    </p>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Fuzuki footer",
+  "settings": [
+    { "type": "image_picker", "id": "logo", "label": "Logo" },
+    { "type": "text", "id": "brand_name", "label": "Brand name", "default": "Fuzuki Miki" },
+    { "type": "range", "id": "logo_width", "label": "Logo width", "min": 100, "max": 300, "step": 10, "unit": "px", "default": 190 },
+    { "type": "checkbox", "id": "animate_logo", "label": "Gently bob the logo", "default": true },
+    { "type": "url", "id": "social_youtube", "label": "YouTube" },
+    { "type": "url", "id": "social_twitch", "label": "Twitch" },
+    { "type": "url", "id": "social_x", "label": "X" },
+    { "type": "url", "id": "social_instagram", "label": "Instagram" },
+    { "type": "url", "id": "social_tiktok", "label": "TikTok" },
+    { "type": "inline_richtext", "id": "credit", "label": "Credit line", "default": "Powered by <b>Mainfactor</b>" },
+    { "type": "color", "id": "section_bg", "label": "Background behind footer", "default": "#FF7EB6" }
+  ],
+  "blocks": [
+    {
+      "type": "link",
+      "name": "Link",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Shipping & returns" },
+        { "type": "url", "id": "url", "label": "Link" }
+      ]
+    }
+  ],
+  "max_blocks": 8
+}
+{% endschema %}

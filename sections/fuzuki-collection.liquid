@@ -1,0 +1,128 @@
+{%- comment -%}
+  Fuzuki Miki collection: product grid or slider with type filters and the quick-buy popout.
+  Used only by templates/collection.custom-plp-fuzukimiki.json (needs sections/fuzuki-header.liquid).
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign hidden_tag = s.hidden_tag | strip
+  assign pdp_view = s.product_template | strip
+  assign grid_id = 'FuzukiGrid-' | append: section.id
+  assign heading = s.heading | default: collection.title | escape | replace: '|', '<br>'
+  case s.image_ratio
+    when 'portrait'
+      assign ratio = '4 / 5'
+    when 'landscape'
+      assign ratio = '4 / 3'
+    else
+      assign ratio = '1 / 1'
+  endcase
+-%}
+
+<section id="{{ s.anchor | default: 'shop' }}" class="fz fz-collection" style="--fz-section-bg: {{ s.section_bg }};" data-section-id="{{ section.id }}">
+  <div class="fz-collection__head">
+    <div>
+      <h1 class="fz-display">{{ heading }}</h1>
+      {%- if s.show_description and collection.description != blank -%}
+        <div class="fz-collection__desc">{{ collection.description }}</div>
+      {%- endif -%}
+    </div>
+    <div class="fz-collection__tools">
+      {%- if s.show_filters and collection.all_types.size > 1 -%}
+        <div class="fz-filters" data-fz-filters="{{ grid_id }}" role="group" aria-label="Filter by type">
+          <button type="button" class="fz-pill is-active" data-fz-filter="" aria-pressed="true">All</button>
+          {%- for type in collection.all_types -%}
+            {%- if type != blank -%}
+              <button type="button" class="fz-pill" data-fz-filter="{{ type | handleize }}" aria-pressed="false">{{ type }}</button>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+      {%- if s.layout == 'slider' -%}
+        <div class="fz-slider-nav" data-fz-slider-nav="{{ grid_id }}">
+          <button type="button" class="fz-icon" data-fz-slide="-1" aria-label="Previous products">{% render 'fuzuki-icon', name: 'arrow-left' %}</button>
+          <button type="button" class="fz-icon" data-fz-slide="1" aria-label="Next products">{% render 'fuzuki-icon', name: 'arrow-right' %}</button>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+
+  {%- paginate collection.products by s.per_page -%}
+    {%- if collection.products_count > 0 -%}
+      <div class="fz-grid" id="{{ grid_id }}" data-fz-layout="{{ s.layout }}" style="--fz-cols: {{ s.columns }}; --fz-ratio: {{ ratio }};">
+        {%- for product in collection.products -%}
+          {%- comment %}<locksmith:fz01>{% endcomment -%}
+            {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: product, subject_parent: collection, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% else %}{% continue %}{% endif -%}
+          {%- comment %}</locksmith:fz01>{% endcomment -%}
+          {%- if hidden_tag != blank and product.tags contains hidden_tag -%}{%- continue -%}{%- endif -%}
+          {%- render 'fuzuki-card',
+            product: product,
+            collection: collection,
+            pdp_view: pdp_view,
+            section_id: section.id,
+            show_type: s.show_type,
+            hover_image: s.hover_image
+          -%}
+        {%- endfor -%}
+      </div>
+
+      {%- if paginate.pages > 1 -%}
+        <nav class="fz-pagination" aria-label="Pagination">
+          {%- if paginate.previous -%}<a href="{{ paginate.previous.url }}" class="fz-pill">&larr; Prev</a>{%- endif -%}
+          <span>{{ paginate.current_page }} / {{ paginate.pages }}</span>
+          {%- if paginate.next -%}<a href="{{ paginate.next.url }}" class="fz-pill">Next &rarr;</a>{%- endif -%}
+        </nav>
+      {%- endif -%}
+    {%- else -%}
+      <p class="fz-empty">{{ s.empty_text }}</p>
+    {%- endif -%}
+  {%- endpaginate -%}
+</section>
+
+{%- comment -%} SEO: product list structured data {%- endcomment -%}
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": {{ collection.title | json }},
+    "itemListElement": [
+      {%- assign fz_sep = '' -%}
+      {%- assign fz_pos = 0 -%}
+      {%- for product in collection.products limit: 50 -%}
+        {%- comment %}<locksmith:fz02>{% endcomment -%}
+          {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: product, subject_parent: collection, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% else %}{% continue %}{% endif -%}
+        {%- comment %}</locksmith:fz02>{% endcomment -%}
+        {%- if hidden_tag != blank and product.tags contains hidden_tag -%}{%- continue -%}{%- endif -%}
+        {%- assign fz_pos = fz_pos | plus: 1 -%}
+        {{ fz_sep }}{
+          "@type": "ListItem",
+          "position": {{ fz_pos }},
+          "url": {{ request.origin | append: product.url | json }}
+        }
+        {%- assign fz_sep = ',' -%}
+      {%- endfor -%}
+    ]
+  }
+</script>
+
+{% schema %}
+{
+  "name": "Fuzuki collection",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "The drop", "info": "Leave blank to use the collection title. Use | for a line break." },
+    { "type": "checkbox", "id": "show_description", "label": "Show collection description", "default": false },
+    { "type": "select", "id": "layout", "label": "Layout", "options": [{ "value": "grid", "label": "Grid" }, { "value": "slider", "label": "Slider" }], "default": "grid" },
+    { "type": "range", "id": "columns", "label": "Columns (desktop)", "min": 3, "max": 5, "step": 1, "default": 4 },
+    { "type": "select", "id": "image_ratio", "label": "Image shape", "options": [{ "value": "square", "label": "Square" }, { "value": "portrait", "label": "Portrait" }, { "value": "landscape", "label": "Landscape" }], "default": "square" },
+    { "type": "checkbox", "id": "show_filters", "label": "Show product type filters", "default": true },
+    { "type": "checkbox", "id": "show_type", "label": "Show product type above title", "default": true },
+    { "type": "checkbox", "id": "hover_image", "label": "Show second image on hover", "default": true },
+    { "type": "range", "id": "per_page", "label": "Products per page", "min": 8, "max": 48, "step": 4, "default": 48 },
+    { "type": "text", "id": "hidden_tag", "label": "Hide products with tag", "default": "fuzuki-hidden" },
+    { "type": "text", "id": "product_template", "label": "Product page template suffix", "default": "custom-pdp-fuzukimiki", "info": "\"View full details\" opens products with this template." },
+    { "type": "text", "id": "empty_text", "label": "Empty collection text", "default": "New drops coming soon!" },
+    { "type": "text", "id": "anchor", "label": "Anchor ID", "default": "shop", "info": "Buttons can link to #shop" },
+    { "type": "color", "id": "section_bg", "label": "Background", "default": "#FF7EB6" }
+  ],
+  "blocks": []
+}
+{% endschema %}

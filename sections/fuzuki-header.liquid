@@ -1,0 +1,184 @@
+{%- comment -%}
+  Fuzuki Miki store header. Used only by:
+    templates/collection.custom-plp-fuzukimiki.json
+    templates/product.custom-pdp-fuzukimiki.json
+  Loads the Fuzuki-only CSS/JS/fonts, sets the colour palette for every fuzuki-* section,
+  themes the cart drawer and hides the shared superstore chrome on these templates only.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign announcements = section.blocks | where: 'type', 'announcement'
+  assign links = section.blocks | where: 'type', 'link'
+-%}
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap">
+{{ 'fuzuki-store.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'fuzuki-store.js' | asset_url }}" defer></script>
+<script type="application/json" id="FuzukiStrings">{{ s.strings_json | default: '{}' }}</script>
+
+{%- style -%}
+  :root {
+    --fz-pink: {{ s.color_pink }};
+    --fz-pink-hot: {{ s.color_pink_hot }};
+    --fz-lime: {{ s.color_lime }};
+    --fz-purple: {{ s.color_purple }};
+    --fz-ink: {{ s.color_ink }};
+    --fz-lav: {{ s.color_lavender }};
+    --fz-butter: {{ s.color_butter }};
+    --fz-logo-w: {{ s.desktop_logo_width }}px;
+    --fz-logo-w-mobile: {{ s.mobile_logo_width }}px;
+
+    /* Shared theme variables (cart drawer, buttons) */
+    --typeHeaderPrimary: "Fredoka";
+    --typeHeaderFallback: "Nunito", system-ui, sans-serif;
+    --typeHeaderWeight: 700;
+    --typeHeaderSpacing: 0;
+    --typeBasePrimary: "Nunito";
+    --typeBaseFallback: system-ui, sans-serif;
+    --typeBaseWeight: 600;
+    --typeBaseSpacing: 0;
+    --colorBody: {{ s.color_pink }};
+    --colorTextBody: {{ s.color_ink }};
+    --colorBtnPrimary: {{ s.color_pink_hot }};
+    --colorBtnPrimaryText: #ffffff;
+    --colorNavText: {{ s.color_ink }};
+    --colorPrice: {{ s.color_ink }};
+    --colorSaleTag: {{ s.color_lime }};
+    --colorSaleTagText: {{ s.color_ink }};
+    --colorCartDot: {{ s.color_pink_hot }};
+    --colorFooter: {{ s.color_ink }};
+    --colorFooterText: #ffffff;
+    --colorBorder: {{ s.color_ink }};
+    --colorDrawers: #ffffff;
+    --colorDrawersDim: {{ s.color_lavender }};
+    --colorDrawerBorder: {{ s.color_lavender }};
+    --colorDrawerText: {{ s.color_ink }};
+    --colorDrawerTextDark: {{ s.color_ink }};
+    --colorDrawerButton: {{ s.color_pink_hot }};
+    --colorDrawerButtonText: #ffffff;
+  }
+
+  body { background: {{ s.color_pink }}; font-family: "Nunito", system-ui, sans-serif; }
+
+  /* Hide the shared superstore chrome on Fuzuki Miki pages only. */
+  .toolbar,
+  .header-sticky-wrapper,
+  .announcement-bar,
+  .footer__social {
+    display: none;
+  }
+  .site-footer { border-top: none !important; }
+  {%- if s.hide_theme_footer %}
+    .site-footer { display: none; }
+  {%- endif %}
+  #CartDrawer .btn, #CartDrawer .cart__checkout { border-radius: 999px; }
+{%- endstyle -%}
+
+{%- if announcements.size > 0 -%}
+  <div class="fz fz-announce" style="--fz-speed: {{ s.announce_speed }}s;">
+    <div class="fz-track">
+      {%- for i in (1..2) -%}
+        {%- for block in announcements -%}
+          {%- if block.settings.url != blank -%}
+            <span {% if i == 1 %}{{ block.shopify_attributes }}{% else %}aria-hidden="true"{% endif %}><a href="{{ block.settings.url }}" {% if i == 2 %}tabindex="-1"{% endif %}>{{ block.settings.text }}</a></span>
+          {%- else -%}
+            <span {% if i == 1 %}{{ block.shopify_attributes }}{% else %}aria-hidden="true"{% endif %}>{{ block.settings.text }}</span>
+          {%- endif -%}
+          {%- cycle 'ann': '<span aria-hidden="true" style="color: var(--fz-lime)">★</span>', '<span aria-hidden="true" style="color: var(--fz-pink)">★</span>', '<span aria-hidden="true" style="color: var(--fz-butter)">★</span>' -%}
+        {%- endfor -%}
+      {%- endfor -%}
+    </div>
+  </div>
+{%- endif -%}
+
+<header class="fz fz-header" data-section-id="{{ section.id }}">
+  <div class="fz-header__bar">
+    <div class="fz-header__side">
+      <a href="{{ routes.search_url }}" class="fz-icon" aria-label="Search">{% render 'fuzuki-icon', name: 'search' %}</a>
+    </div>
+
+    <a href="{{ s.logo_link | default: routes.root_url }}" class="fz-header__logo{% if s.animate_logo %} fz-bob{% endif %}" aria-label="{{ s.brand_name }} home">
+      {%- if s.logo != blank -%}
+        {{ s.logo | image_url: width: 900 | image_tag: alt: s.brand_name, loading: 'eager', widths: '300, 450, 600, 900', sizes: '(min-width: 750px) 400px, 220px' }}
+      {%- else -%}
+        <span class="fz-header__logo-text">{{ s.brand_name }}</span>
+      {%- endif -%}
+    </a>
+
+    <div class="fz-header__side fz-header__side--right">
+      {%- if shop.customer_accounts_enabled -%}
+        <a href="{{ routes.account_url }}" class="fz-icon fz-hide-mobile" aria-label="Account">{% render 'fuzuki-icon', name: 'account' %}</a>
+      {%- endif -%}
+      <a href="{{ routes.cart_url }}" class="fz-icon fz-icon--cart site-nav__link--icon js-drawer-open-cart" aria-controls="CartDrawer" data-icon="{{ settings.cart_icon }}">
+        <span class="cart-link">
+          {% render 'fuzuki-icon', name: 'bag' %}
+          <span class="icon__fallback-text">{{ 'layout.cart.title' | t }}</span>
+          <span class="cart-link__bubble{% if cart.item_count > 0 %} cart-link__bubble--visible{% endif %}"></span>
+        </span>
+      </a>
+    </div>
+  </div>
+
+  {%- if links.size > 0 -%}
+    <nav class="fz-header__nav" aria-label="{{ s.brand_name }} shop">
+      {%- for block in links -%}
+        <a href="{{ block.settings.url | default: '#' }}" class="fz-pill{% if block.settings.highlight %} is-active{% endif %}" {{ block.shopify_attributes }}>
+          {{- block.settings.label -}}
+          {%- if block.settings.tag != blank %} <em>✦ {{ block.settings.tag }}</em>{% endif -%}
+        </a>
+      {%- endfor -%}
+    </nav>
+  {%- endif -%}
+</header>
+
+{% schema %}
+{
+  "name": "Fuzuki header",
+  "class": "fuzuki-header-section",
+  "settings": [
+    { "type": "header", "content": "Logo" },
+    { "type": "image_picker", "id": "logo", "label": "Logo" },
+    { "type": "text", "id": "brand_name", "label": "Brand name", "default": "Fuzuki Miki", "info": "Used for alt text, and shown if no logo is set." },
+    { "type": "url", "id": "logo_link", "label": "Logo link" },
+    { "type": "range", "id": "desktop_logo_width", "label": "Desktop logo width", "min": 160, "max": 520, "step": 10, "unit": "px", "default": 380 },
+    { "type": "range", "id": "mobile_logo_width", "label": "Mobile logo width", "min": 100, "max": 260, "step": 10, "unit": "px", "default": 200 },
+    { "type": "checkbox", "id": "animate_logo", "label": "Gently bob the logo", "default": true },
+    { "type": "header", "content": "Colours (used by every Fuzuki section)" },
+    { "type": "color", "id": "color_pink", "label": "Pink (page background)", "default": "#FF7EB6" },
+    { "type": "color", "id": "color_pink_hot", "label": "Hot pink (buttons)", "default": "#FF4F9A" },
+    { "type": "color", "id": "color_lime", "label": "Lime", "default": "#C4EB5E" },
+    { "type": "color", "id": "color_purple", "label": "Purple", "default": "#8B7BE8" },
+    { "type": "color", "id": "color_ink", "label": "Ink (outlines, text, shadows)", "default": "#3B2E7E" },
+    { "type": "color", "id": "color_lavender", "label": "Lavender", "default": "#E9DEFF" },
+    { "type": "color", "id": "color_butter", "label": "Butter yellow", "default": "#FFF1A8" },
+    { "type": "header", "content": "Announcement marquee" },
+    { "type": "range", "id": "announce_speed", "label": "Scroll duration", "min": 10, "max": 60, "step": 2, "unit": "s", "default": 28 },
+    { "type": "header", "content": "Advanced" },
+    { "type": "checkbox", "id": "hide_theme_footer", "label": "Hide the superstore footer", "default": true, "info": "The Fuzuki footer section replaces it." },
+    { "type": "textarea", "id": "strings_json", "label": "Quick-buy text (JSON)", "default": "{\"add\":\"Add to bag\",\"meta\":\"Ships worldwide · Official merch\"}" }
+  ],
+  "blocks": [
+    {
+      "type": "announcement",
+      "name": "Announcement",
+      "settings": [
+        { "type": "text", "id": "text", "label": "Text", "default": "Drop 01 · Summer Fireworks is live" },
+        { "type": "url", "id": "url", "label": "Link" }
+      ]
+    },
+    {
+      "type": "link",
+      "name": "Nav pill",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Shop all" },
+        { "type": "text", "id": "url", "label": "Link", "info": "A URL, /collections/... path or #section anchor" },
+        { "type": "text", "id": "tag", "label": "Small tag", "info": "e.g. \"soon\" shows as ✦ soon" },
+        { "type": "checkbox", "id": "highlight", "label": "Highlight (dark pill)", "default": false }
+      ]
+    }
+  ],
+  "max_blocks": 14
+}
+{% endschema %}

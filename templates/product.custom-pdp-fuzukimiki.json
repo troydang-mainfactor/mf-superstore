@@ -1,0 +1,156 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "header": {
+      "type": "fuzuki-header",
+      "blocks": {
+        "ann_1": {
+          "type": "announcement",
+          "settings": {
+            "text": "Drop 01 · Summer Fireworks is live"
+          }
+        },
+        "ann_2": {
+          "type": "announcement",
+          "settings": {
+            "text": "Free sticker with every order"
+          }
+        },
+        "ann_3": {
+          "type": "announcement",
+          "settings": {
+            "text": "Miki plushie coming soon"
+          }
+        },
+        "ann_4": {
+          "type": "announcement",
+          "settings": {
+            "text": "Ships worldwide"
+          }
+        },
+        "nav_all": {
+          "type": "link",
+          "settings": {
+            "label": "Shop all",
+            "url": "#shop",
+            "highlight": true
+          }
+        },
+        "nav_pins": {
+          "type": "link",
+          "settings": {
+            "label": "Pins",
+            "url": "#pins",
+            "highlight": false
+          }
+        },
+        "nav_standee": {
+          "type": "link",
+          "settings": {
+            "label": "Standee",
+            "url": "#standee",
+            "highlight": false
+          }
+        },
+        "nav_plushie": {
+          "type": "link",
+          "settings": {
+            "label": "Plushie",
+            "url": "#plushie",
+            "tag": "soon",
+            "highlight": false
+          }
+        }
+      },
+      "block_order": [
+        "ann_1",
+        "ann_2",
+        "ann_3",
+        "ann_4",
+        "nav_all",
+        "nav_pins",
+        "nav_standee",
+        "nav_plushie"
+      ],
+      "settings": {
+        "logo": "shopify://shop_images/fuzuki_7e9d2773-168d-48d6-b2fd-64be48c7344f.png",
+        "brand_name": "Fuzuki Miki",
+        "desktop_logo_width": 380,
+        "mobile_logo_width": 200,
+        "animate_logo": true,
+        "color_pink": "#FF7EB6",
+        "color_pink_hot": "#FF4F9A",
+        "color_lime": "#C4EB5E",
+        "color_purple": "#8B7BE8",
+        "color_ink": "#3B2E7E",
+        "color_lavender": "#E9DEFF",
+        "color_butter": "#FFF1A8",
+        "announce_speed": 28,
+        "hide_theme_footer": true,
+        "strings_json": "{\"add\":\"Add to bag\",\"meta\":\"Ships worldwide · Official merch\"}"
+      }
+    },
+    "main": {
+      "type": "fuzuki-product",
+      "settings": {
+        "back_label": "Back to the drop",
+        "add_label": "Add to bag",
+        "show_quantity": true,
+        "note": "Ships worldwide · Official merch",
+        "section_bg": "#FF7EB6"
+      }
+    },
+    "footer": {
+      "type": "fuzuki-footer",
+      "blocks": {
+        "link_1": {
+          "type": "link",
+          "settings": {
+            "label": "Shipping & returns",
+            "url": "/policies/shipping-policy"
+          }
+        },
+        "link_2": {
+          "type": "link",
+          "settings": {
+            "label": "Refund policy",
+            "url": "/policies/refund-policy"
+          }
+        },
+        "link_3": {
+          "type": "link",
+          "settings": {
+            "label": "Contact",
+            "url": "/pages/contact"
+          }
+        }
+      },
+      "block_order": [
+        "link_1",
+        "link_2",
+        "link_3"
+      ],
+      "settings": {
+        "logo": "shopify://shop_images/fuzuki_7e9d2773-168d-48d6-b2fd-64be48c7344f.png",
+        "brand_name": "Fuzuki Miki",
+        "logo_width": 190,
+        "animate_logo": true,
+        "credit": "Powered by <b>Mainfactor</b>",
+        "section_bg": "#FF7EB6"
+      }
+    }
+  },
+  "order": [
+    "header",
+    "main",
+    "footer"
+  ]
+}

@@ -1,0 +1,79 @@
+{%- comment -%}
+  Fuzuki Miki only. Sticker-style product card that opens the quick-buy popout.
+  Usage: render 'fuzuki-card', product: product, collection: collection, pdp_view: 'custom-pdp-fuzukimiki',
+         section_id: section.id, show_type: true, hover_image: true
+  Badges: product tags starting with "badge:" (e.g. "badge:New", "badge:Limited"), plus automatic Sale / Sold out.
+{%- endcomment -%}
+{%- liquid
+  if collection
+    assign product_url = product.url | within: collection
+  else
+    assign product_url = product.url
+  endif
+  assign details_url = product_url
+  if pdp_view != blank and product.template_suffix != pdp_view
+    assign details_url = product_url | append: '?view=' | append: pdp_view
+  endif
+  assign json_id = 'FuzukiProduct-' | append: section_id | append: '-' | append: product.id
+  assign on_sale = false
+  if product.compare_at_price > product.price
+    assign on_sale = true
+  endif
+-%}
+<a
+  href="{{ details_url }}"
+  class="fz-card{% unless product.available %} is-sold-out{% endunless %}"
+  data-fz-quick="{{ json_id }}"
+  data-fz-type="{{ product.type | handleize }}"
+  aria-haspopup="dialog"
+>
+  <span class="fz-card__media">
+    {%- if product.featured_media -%}
+      {%- assign img_alt = product.featured_media.alt | default: product.title -%}
+      {{
+        product.featured_media
+        | image_url: width: 900
+        | image_tag:
+          class: 'fz-card__img',
+          loading: 'lazy',
+          widths: '300, 450, 600, 900',
+          sizes: '(min-width: 990px) 25vw, (min-width: 750px) 33vw, 50vw',
+          alt: img_alt
+      }}
+      {%- if hover_image and product.media.size > 1 -%}
+        {{
+          product.media[1]
+          | image_url: width: 900
+          | image_tag: class: 'fz-card__img fz-card__img--alt', loading: 'lazy', widths: '300, 450, 600, 900', sizes: '(min-width: 990px) 25vw, (min-width: 750px) 33vw, 50vw', alt: ''
+        }}
+      {%- endif -%}
+    {%- endif -%}
+    <span class="fz-badges">
+      {%- for tag in product.tags -%}
+        {%- assign tag_lower = tag | downcase -%}
+        {%- if tag_lower contains 'badge:' -%}
+          <span class="fz-badge">{{ tag | split: ':' | last | strip }}</span>
+        {%- endif -%}
+      {%- endfor -%}
+      {%- if product.available == false -%}
+        <span class="fz-badge fz-badge--sold">Sold out</span>
+      {%- elsif on_sale -%}
+        <span class="fz-badge fz-badge--sale">Sale</span>
+      {%- endif -%}
+    </span>
+  </span>
+  <span class="fz-card__info">
+    <span>
+      {%- if show_type and product.type != blank -%}<span class="fz-card__type">{{ product.type }}</span>{%- endif -%}
+      <span class="fz-card__title">{{ product.title }}</span>
+      <span class="fz-card__price">
+        {%- if product.price_varies -%}From {% endif -%}{{ product.price_min | money }}
+        {%- if on_sale -%}<s>{{ product.compare_at_price | money }}</s>{%- endif -%}
+      </span>
+    </span>
+    <span class="fz-card__add" aria-hidden="true">+</span>
+  </span>
+</a>
+<script type="application/json" id="{{ json_id }}">
+  {%- render 'fuzuki-product-json', product: product, details_url: details_url -%}
+</script>

@@ -1,0 +1,114 @@
+{%- comment -%}
+  Fuzuki Miki product page. Used only by templates/product.custom-pdp-fuzukimiki.json
+  (needs sections/fuzuki-header.liquid for CSS/JS).
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign current_variant = product.selected_or_first_available_variant
+  assign main_image = current_variant.featured_image | default: product.featured_image
+  if collection
+    assign back_url = collection.url
+  else
+    assign back_url = s.back_url | default: routes.root_url
+  endif
+-%}
+
+<div class="fz fz-product" style="--fz-section-bg: {{ s.section_bg }};" data-section-id="{{ section.id }}">
+  <a href="{{ back_url }}" class="fz-pill fz-product__back">&larr; {{ s.back_label }}</a>
+
+  <div class="fz-product__layout" data-fz-product-page data-fz-variant="{{ current_variant.id }}">
+    <script type="application/json" data-fz-product-json>
+      {%- render 'fuzuki-product-json', product: product -%}
+    </script>
+
+    <div class="fz-gallery" data-fz-gallery>
+      <div class="fz-gallery__main" data-fz-gallery-main>
+        {%- if main_image -%}
+          {%- assign img_alt = main_image.alt | default: product.title -%}
+          {{ main_image | image_url: width: 1400 | image_tag: loading: 'eager', widths: '600, 900, 1200, 1400', sizes: '(min-width: 750px) 55vw, 100vw', alt: img_alt }}
+        {%- endif -%}
+      </div>
+      {%- if product.images.size > 1 -%}
+        <div class="fz-gallery__thumbs">
+          {%- for image in product.images limit: 10 -%}
+            {%- assign src = image | image_url: width: 1200 -%}
+            <button type="button" class="fz-gallery__thumb{% if image.src == main_image.src %} is-active{% endif %}" data-fz-thumb="{{ src }}" aria-label="Show image {{ forloop.index }}">
+              {{ image | image_url: width: 160 | image_tag: loading: 'lazy', alt: '' }}
+            </button>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div class="fz-product__info">
+      <div>
+        {%- if product.type != blank -%}<span class="fz-buy__type">{{ product.type }}</span>{%- endif -%}
+        <h1 class="fz-buy__title">{{ product.title }}</h1>
+        <div class="fz-buy__price" data-fz-price>
+          {{ current_variant.price | money }}
+          {%- if current_variant.compare_at_price > current_variant.price -%}
+            <s>{{ current_variant.compare_at_price | money }}</s>
+          {%- endif -%}
+        </div>
+      </div>
+
+      {%- form 'product', product, data-fz-form: 'true', novalidate: 'novalidate' -%}
+        <div style="display: flex; flex-direction: column; gap: 22px;">
+          {%- unless product.has_only_default_variant -%}
+            {%- for option in product.options_with_values -%}
+              {%- assign option_index = forloop.index0 -%}
+              <fieldset class="fz-buy__option">
+                <legend class="fz-buy__label">{{ option.name }}</legend>
+                <div class="fz-buy__values">
+                  {%- for value in option.values -%}
+                    <button
+                      type="button"
+                      class="fz-buy__value{% if option.selected_value == value %} is-active{% endif %}"
+                      data-fz-value="{{ value | escape }}"
+                      data-fz-index="{{ option_index }}"
+                      aria-pressed="{% if option.selected_value == value %}true{% else %}false{% endif %}"
+                    >{{ value }}</button>
+                  {%- endfor -%}
+                </div>
+              </fieldset>
+            {%- endfor -%}
+          {%- endunless -%}
+
+          <input type="hidden" name="id" value="{{ current_variant.id }}" data-fz-variant-id>
+          <div class="fz-buy__row">
+            {%- if s.show_quantity -%}
+              <div class="fz-qty">
+                <button type="button" data-fz-qty-step="-1" aria-label="Decrease quantity">&minus;</button>
+                <input type="number" name="quantity" value="1" min="1" data-fz-qty aria-label="Quantity">
+                <button type="button" data-fz-qty-step="1" aria-label="Increase quantity">+</button>
+              </div>
+            {%- endif -%}
+            <button type="submit" class="fz-btn fz-buy__submit" data-fz-submit {% unless current_variant.available %}disabled{% endunless %}>
+              {%- if current_variant.available -%}{{ s.add_label }}{%- else -%}Sold out{%- endif -%}
+            </button>
+          </div>
+          <p class="fz-buy__error" data-fz-error role="alert"></p>
+        </div>
+      {%- endform -%}
+
+      {%- if product.description != blank -%}
+        <div class="fz-buy__desc">{{ product.description }}</div>
+      {%- endif -%}
+      {%- if s.note != blank -%}<p class="fz-buy__meta" style="margin: 0;">{{ s.note }}</p>{%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Fuzuki product",
+  "settings": [
+    { "type": "text", "id": "back_label", "label": "Back link label", "default": "Back to the drop" },
+    { "type": "url", "id": "back_url", "label": "Back link (fallback)", "info": "Used when the product isn't opened from the collection." },
+    { "type": "text", "id": "add_label", "label": "Add button label", "default": "Add to bag" },
+    { "type": "checkbox", "id": "show_quantity", "label": "Show quantity selector", "default": true },
+    { "type": "text", "id": "note", "label": "Small note under description", "default": "Ships worldwide · Official merch" },
+    { "type": "color", "id": "section_bg", "label": "Background", "default": "#FF7EB6" }
+  ]
+}
+{% endschema %}

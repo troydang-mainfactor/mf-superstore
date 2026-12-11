@@ -1,0 +1,46 @@
+{%- comment -%}
+  Fuzuki Miki FAQ. Fuzuki templates only.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign heading = s.heading | escape | replace: '|', '<br>'
+-%}
+{%- if section.blocks.size > 0 -%}
+  <section class="fz fz-band fz-faq" style="--fz-section-bg: {{ s.section_bg }};">
+    {%- if s.wave_top -%}{%- render 'fuzuki-wave', color: s.section_bg -%}{%- endif -%}
+    <div class="fz-faq__inner">
+      {%- if heading != blank -%}<h2 class="fz-display">{{ heading }}</h2>{%- endif -%}
+      <div class="fz-faq__list">
+        {%- for block in section.blocks -%}
+          <details {{ block.shopify_attributes }}{% if forloop.first and s.open_first %} open{% endif %}>
+            <summary>{{ block.settings.question }}</summary>
+            <div class="fz-faq__answer">{{ block.settings.answer }}</div>
+          </details>
+        {%- endfor -%}
+      </div>
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Fuzuki FAQ",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Good|to know", "info": "Use | for a line break." },
+    { "type": "checkbox", "id": "open_first", "label": "Open the first question", "default": true },
+    { "type": "color", "id": "section_bg", "label": "Background", "default": "#FF7EB6" },
+    { "type": "checkbox", "id": "wave_top", "label": "Wavy top edge", "default": true }
+  ],
+  "blocks": [
+    {
+      "type": "faq",
+      "name": "Question",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Question", "default": "Question" },
+        { "type": "richtext", "id": "answer", "label": "Answer", "default": "<p>Answer</p>" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Fuzuki FAQ", "blocks": [{ "type": "faq" }] }]
+}
+{% endschema %}

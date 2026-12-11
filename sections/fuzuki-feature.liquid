@@ -1,0 +1,152 @@
+{%- comment -%}
+  Fuzuki Miki feature band (pins, plushie, standee…). Fuzuki templates only.
+  Shows an image, a placeholder (for items without photos yet) or "bubble" blocks (e.g. pins).
+  Optional: button (link or quick-buy a product), email sign-up for launch alerts, spinning sticker.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign heading = s.heading | escape | replace: '|', '<br>'
+  assign bubbles = section.blocks | where: 'type', 'bubble'
+  assign form_id = 'FuzukiSignup-' | append: section.id
+  assign text_color = 'var(--fz-ink)'
+  if s.text_tone == 'light'
+    assign text_color = '#ffffff'
+  endif
+  if s.product != blank
+    assign fp = s.product
+    assign fp_url = fp.url
+    if s.product_template != blank and fp.template_suffix != s.product_template
+      assign fp_url = fp.url | append: '?view=' | append: s.product_template
+    endif
+    assign fp_json = 'FuzukiProduct-' | append: section.id | append: '-' | append: fp.id
+  endif
+-%}
+
+<section
+  id="{{ s.anchor | default: section.id }}"
+  class="fz fz-band fz-feature fz-feature--media-{{ s.media_side }}{% if s.text_tone == 'light' %} fz-feature--light{% endif %}"
+  style="--fz-section-bg: {{ s.section_bg }}; --fz-section-text: {{ text_color }};{% if s.gradient_bg != blank %} background: {{ s.gradient_bg }};{% endif %}"
+>
+  {%- if s.wave_top -%}{%- render 'fuzuki-wave', color: s.section_bg -%}{%- endif -%}
+  {%- if s.show_stars -%}
+    {%- render 'fuzuki-twinkle', style: 'right: 9%; top: 9%;', color: 'var(--fz-butter)', size: 30 -%}
+    {%- render 'fuzuki-twinkle', style: 'right: 30%; bottom: 12%;', color: 'var(--fz-pink)', size: 20, delay: 1 -%}
+  {%- endif -%}
+
+  <div class="fz-feature__inner">
+    <div>
+      {%- if heading != blank -%}<h2 class="fz-display">{{ heading }}</h2>{%- endif -%}
+      {%- if s.text != blank -%}<div class="fz-feature__text">{{ s.text }}</div>{%- endif -%}
+
+      {%- if s.chips != blank -%}
+        <ul class="fz-chips">
+          {%- assign chips = s.chips | split: ',' -%}
+          {%- for chip in chips -%}<li>{{ chip | strip }}</li>{%- endfor -%}
+        </ul>
+      {%- endif -%}
+
+      {%- if s.show_signup -%}
+        {%- form 'customer', id: form_id, class: 'fz-signup' -%}
+          <input type="hidden" name="contact[tags]" value="{{ s.signup_tag | escape }}">
+          <label for="{{ form_id }}-email" class="fz-visually-hidden">Email</label>
+          <input id="{{ form_id }}-email" type="email" name="contact[email]" placeholder="you@example.com" autocomplete="email" required>
+          <button type="submit" class="fz-btn fz-btn--{{ s.button_style }}">{{ s.signup_button }}</button>
+          {%- if form.posted_successfully? -%}
+            <p class="fz-signup__msg" role="status">{{ s.signup_success }}</p>
+          {%- elsif form.errors -%}
+            <p class="fz-signup__msg" role="alert">{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>
+          {%- endif -%}
+        {%- endform -%}
+      {%- elsif s.button_label != blank -%}
+        {%- if s.product != blank and s.button_link == blank -%}
+          <a href="{{ fp_url }}" class="fz-btn fz-btn--{{ s.button_style }}" data-fz-quick="{{ fp_json }}" aria-haspopup="dialog">
+            {{- s.button_label }}{% if s.show_price %} · {{ fp.price | money }}{% endif -%}
+          </a>
+          <script type="application/json" id="{{ fp_json }}">
+            {%- render 'fuzuki-product-json', product: fp, details_url: fp_url -%}
+          </script>
+        {%- else -%}
+          <a href="{{ s.button_link | default: '#' }}" class="fz-btn fz-btn--{{ s.button_style }}">{{ s.button_label }}</a>
+        {%- endif -%}
+      {%- endif -%}
+    </div>
+
+    <div class="fz-feature__media">
+      {%- if bubbles.size > 0 -%}
+        <div class="fz-bubbles" style="--fz-bubbles: {{ bubbles.size | at_most: 4 }};">
+          {%- for block in bubbles -%}
+            <figure class="fz-bubble" {{ block.shopify_attributes }}>
+              {%- if block.settings.link != blank -%}<a href="{{ block.settings.link }}">{%- endif -%}
+              {%- if block.settings.image != blank -%}
+                {{ block.settings.image | image_url: width: 500 | image_tag: class: 'fz-bob', loading: 'lazy', widths: '200, 350, 500', sizes: '(min-width: 750px) 15vw, 22vw', alt: block.settings.caption }}
+              {%- else -%}
+                <div class="fz-bubble__empty fz-bob"></div>
+              {%- endif -%}
+              {%- if block.settings.link != blank -%}</a>{%- endif -%}
+              {%- if block.settings.caption != blank -%}<figcaption>{{ block.settings.caption }}</figcaption>{%- endif -%}
+            </figure>
+          {%- endfor -%}
+        </div>
+      {%- elsif s.image != blank -%}
+        {%- assign img_alt = s.image.alt | default: s.heading -%}
+        {{ s.image | image_url: width: 1200 | image_tag: class: 'fz-feature__img', loading: 'lazy', widths: '500, 800, 1200', sizes: '(min-width: 750px) 45vw, 100vw', alt: img_alt }}
+      {%- else -%}
+        <div class="fz-feature__placeholder{% if s.animate_media %} fz-bob{% endif %}">
+          <svg viewBox="0 0 120 120" aria-hidden="true" focusable="false"><circle cx="30" cy="30" r="16" fill="#fff" stroke="var(--fz-ink)" stroke-width="3" stroke-dasharray="6 5"/><circle cx="90" cy="30" r="16" fill="#fff" stroke="var(--fz-ink)" stroke-width="3" stroke-dasharray="6 5"/><ellipse cx="60" cy="68" rx="46" ry="42" fill="#fff" stroke="var(--fz-ink)" stroke-width="3" stroke-dasharray="6 5"/><circle cx="45" cy="62" r="4" fill="var(--fz-ink)"/><circle cx="75" cy="62" r="4" fill="var(--fz-ink)"/><ellipse cx="36" cy="74" rx="7" ry="4" fill="var(--fz-pink)"/><ellipse cx="84" cy="74" rx="7" ry="4" fill="var(--fz-pink)"/><path d="M54 74q6 6 12 0" fill="none" stroke="var(--fz-ink)" stroke-width="3" stroke-linecap="round"/></svg>
+          {%- if s.placeholder_label != blank -%}<span>{{ s.placeholder_label }}</span>{%- endif -%}
+        </div>
+      {%- endif -%}
+      {%- if s.sticker_text != blank -%}{%- render 'fuzuki-star', text: s.sticker_text, size: 130 -%}{%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Fuzuki feature band",
+  "settings": [
+    { "type": "header", "content": "Style" },
+    { "type": "color", "id": "section_bg", "label": "Background", "default": "#C4EB5E" },
+    { "type": "text", "id": "gradient_bg", "label": "Background gradient (optional CSS)", "info": "e.g. linear-gradient(180deg, #2B3270, #6A5FB8)" },
+    { "type": "select", "id": "text_tone", "label": "Text colour", "options": [{ "value": "dark", "label": "Ink" }, { "value": "light", "label": "White" }], "default": "dark" },
+    { "type": "checkbox", "id": "wave_top", "label": "Wavy top edge", "default": true },
+    { "type": "checkbox", "id": "show_stars", "label": "Twinkling stars", "default": false },
+    { "type": "select", "id": "media_side", "label": "Image side", "options": [{ "value": "right", "label": "Right" }, { "value": "left", "label": "Left" }], "default": "right" },
+    { "type": "text", "id": "anchor", "label": "Anchor ID", "info": "e.g. pins, so links can point to #pins" },
+    { "type": "header", "content": "Content" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Collect|all 4", "info": "Use | for a line break." },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>1.25″ glossy epoxy on black metal with a butterfly clutch.</p>" },
+    { "type": "text", "id": "chips", "label": "Detail chips", "info": "Comma separated, e.g. 4 pieces, Printed both sides" },
+    { "type": "header", "content": "Image" },
+    { "type": "image_picker", "id": "image", "label": "Image", "info": "Ignored when Bubble blocks are added." },
+    { "type": "text", "id": "placeholder_label", "label": "Placeholder label (no image)", "default": "Photo coming soon" },
+    { "type": "checkbox", "id": "animate_media", "label": "Gently bob the placeholder", "default": true },
+    { "type": "text", "id": "sticker_text", "label": "Spinning sticker text" },
+    { "type": "header", "content": "Button" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop now" },
+    { "type": "text", "id": "button_link", "label": "Button link", "info": "A URL, path or #anchor. Leave blank and pick a product to open quick-buy." },
+    { "type": "product", "id": "product", "label": "Quick-buy product" },
+    { "type": "checkbox", "id": "show_price", "label": "Show product price on button", "default": true },
+    { "type": "text", "id": "product_template", "label": "Product page template suffix", "default": "custom-pdp-fuzukimiki" },
+    { "type": "select", "id": "button_style", "label": "Button colour", "options": [{ "value": "pink", "label": "Hot pink" }, { "value": "lime", "label": "Lime" }, { "value": "butter", "label": "Butter" }, { "value": "white", "label": "White" }], "default": "pink" },
+    { "type": "header", "content": "Email sign-up (replaces the button)" },
+    { "type": "checkbox", "id": "show_signup", "label": "Show email sign-up", "default": false },
+    { "type": "text", "id": "signup_button", "label": "Sign-up button", "default": "Notify me" },
+    { "type": "text", "id": "signup_tag", "label": "Customer tag", "default": "fuzuki-alerts", "info": "Added to the customer so you can email them later." },
+    { "type": "text", "id": "signup_success", "label": "Success message", "default": "You're on the list! ✦" }
+  ],
+  "blocks": [
+    {
+      "type": "bubble",
+      "name": "Bubble",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "caption", "label": "Caption", "default": "Miki" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [{ "name": "Fuzuki feature band" }]
+}
+{% endschema %}

@@ -1,0 +1,8 @@
+{%- comment -%}
+  Fuzuki Miki only. Spinning star sticker with text.
+  Usage: render 'fuzuki-star', text: 'Drop 01<br>out now!', size: 140
+{%- endcomment -%}
+<div class="fz-sticker fz-spin" style="--fz-sticker-size: {{ size | default: 140 }}px;">
+  <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M50 2l9 14 16-5 1 17 16 4-7 15 11 13-15 8 3 17-17 1-6 16-14-10-14 10-6-16-17-1 3-17-15-8 11-13-7-15 16-4 1-17 16 5z" stroke="var(--fz-ink)" stroke-width="2.5"/></svg>
+  <span>{{ text }}</span>
+</div>

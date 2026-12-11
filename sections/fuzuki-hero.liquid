@@ -1,0 +1,63 @@
+{%- comment -%}
+  Fuzuki Miki hero banner. Fuzuki templates only (needs sections/fuzuki-header.liquid for CSS).
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign focal_style = 'object-position: ' | append: s.focal
+  assign heading = s.heading | escape | replace: '|', '<br>'
+-%}
+<div class="fz fz-hero-wrap" style="--fz-hero-h: {{ s.height }}px; --fz-hero-h-mobile: {{ s.mobile_height }}px;">
+  <section class="fz-hero" aria-label="{{ heading | strip_html | escape }}">
+    {%- if s.image != blank -%}
+      <div class="fz-hero__img">
+        {%- if s.image_mobile != blank -%}
+          <picture>
+            <source media="(max-width: 749px)" srcset="{{ s.image_mobile | image_url: width: 750 }} 750w, {{ s.image_mobile | image_url: width: 1100 }} 1100w" sizes="100vw">
+            {{ s.image | image_url: width: 2400 | image_tag: loading: 'eager', fetchpriority: 'high', widths: '1000, 1400, 1800, 2400', sizes: '100vw', alt: s.image.alt, style: focal_style }}
+          </picture>
+        {%- else -%}
+          {{ s.image | image_url: width: 2400 | image_tag: loading: 'eager', fetchpriority: 'high', widths: '750, 1000, 1400, 1800, 2400', sizes: '100vw', alt: s.image.alt, style: focal_style }}
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    {%- if s.show_stars -%}
+      {%- render 'fuzuki-twinkle', style: 'left: 44%; top: 11%;', color: 'var(--fz-butter)', size: 34 -%}
+      {%- render 'fuzuki-twinkle', style: 'left: 39%; top: 66%;', color: 'var(--fz-pink)', size: 22, delay: 0.8 -%}
+      {%- render 'fuzuki-twinkle', style: 'left: 82%; top: 18%;', color: 'var(--fz-lime)', size: 28, delay: 1.4 -%}
+    {%- endif -%}
+
+    <div class="fz-hero__content">
+      {%- if heading != blank -%}<h1 class="fz-display">{{ heading }}</h1>{%- endif -%}
+      {%- if s.text != blank -%}<div class="fz-hero__text">{{ s.text }}</div>{%- endif -%}
+      <div class="fz-hero__buttons">
+        {%- if s.button_label != blank -%}<a href="{{ s.button_link | default: '#shop' }}" class="fz-btn">{{ s.button_label }}</a>{%- endif -%}
+        {%- if s.button2_label != blank -%}<a href="{{ s.button2_link | default: '#' }}" class="fz-btn fz-btn--lime">{{ s.button2_label }}</a>{%- endif -%}
+      </div>
+    </div>
+
+    {%- if s.sticker_text != blank -%}{%- render 'fuzuki-star', text: s.sticker_text, size: 150 -%}{%- endif -%}
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "Fuzuki hero",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "image_picker", "id": "image_mobile", "label": "Mobile image (optional)" },
+    { "type": "text", "id": "focal", "label": "Image focus (CSS object-position)", "default": "50% 50%" },
+    { "type": "range", "id": "height", "label": "Desktop height", "min": 420, "max": 820, "step": 20, "unit": "px", "default": 620 },
+    { "type": "range", "id": "mobile_height", "label": "Mobile height", "min": 360, "max": 640, "step": 20, "unit": "px", "default": 480 },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Summer|Fireworks", "info": "Use | for a line break." },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Enamel pins, a galaxy tee and a fireworks-night standee. Small batch, while it lasts.</p>" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop the drop" },
+    { "type": "text", "id": "button_link", "label": "Button link", "default": "#shop", "info": "A URL, path or #anchor" },
+    { "type": "text", "id": "button2_label", "label": "Second button label", "default": "Collect all 4 pins" },
+    { "type": "text", "id": "button2_link", "label": "Second button link", "default": "#pins" },
+    { "type": "text", "id": "sticker_text", "label": "Spinning sticker text", "default": "Drop 01 out now!" },
+    { "type": "checkbox", "id": "show_stars", "label": "Twinkling stars", "default": true }
+  ],
+  "presets": [{ "name": "Fuzuki hero" }]
+}
+{% endschema %}

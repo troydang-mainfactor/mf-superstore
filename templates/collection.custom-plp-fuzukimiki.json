@@ -1,0 +1,378 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "header": {
+      "type": "fuzuki-header",
+      "blocks": {
+        "ann_1": {
+          "type": "announcement",
+          "settings": {
+            "text": "Drop 01 · Summer Fireworks is live"
+          }
+        },
+        "ann_2": {
+          "type": "announcement",
+          "settings": {
+            "text": "Free sticker with every order"
+          }
+        },
+        "ann_3": {
+          "type": "announcement",
+          "settings": {
+            "text": "Miki plushie coming soon"
+          }
+        },
+        "ann_4": {
+          "type": "announcement",
+          "settings": {
+            "text": "Ships worldwide"
+          }
+        },
+        "nav_all": {
+          "type": "link",
+          "settings": {
+            "label": "Shop all",
+            "url": "#shop",
+            "highlight": true
+          }
+        },
+        "nav_pins": {
+          "type": "link",
+          "settings": {
+            "label": "Pins",
+            "url": "#pins",
+            "highlight": false
+          }
+        },
+        "nav_standee": {
+          "type": "link",
+          "settings": {
+            "label": "Standee",
+            "url": "#standee",
+            "highlight": false
+          }
+        },
+        "nav_plushie": {
+          "type": "link",
+          "settings": {
+            "label": "Plushie",
+            "url": "#plushie",
+            "tag": "soon",
+            "highlight": false
+          }
+        }
+      },
+      "block_order": [
+        "ann_1",
+        "ann_2",
+        "ann_3",
+        "ann_4",
+        "nav_all",
+        "nav_pins",
+        "nav_standee",
+        "nav_plushie"
+      ],
+      "settings": {
+        "logo": "shopify://shop_images/fuzuki_7e9d2773-168d-48d6-b2fd-64be48c7344f.png",
+        "brand_name": "Fuzuki Miki",
+        "desktop_logo_width": 380,
+        "mobile_logo_width": 200,
+        "animate_logo": true,
+        "color_pink": "#FF7EB6",
+        "color_pink_hot": "#FF4F9A",
+        "color_lime": "#C4EB5E",
+        "color_purple": "#8B7BE8",
+        "color_ink": "#3B2E7E",
+        "color_lavender": "#E9DEFF",
+        "color_butter": "#FFF1A8",
+        "announce_speed": 28,
+        "hide_theme_footer": true,
+        "strings_json": "{\"add\":\"Add to bag\",\"meta\":\"Ships worldwide · Official merch\"}"
+      }
+    },
+    "hero": {
+      "type": "fuzuki-hero",
+      "settings": {
+        "image": "shopify://shop_images/vts_2026-11-05_14-26-14_1.png",
+        "focal": "50% 50%",
+        "height": 620,
+        "mobile_height": 480,
+        "heading": "Summer|Fireworks",
+        "text": "<p>Enamel pins, a galaxy tee and a fireworks-night standee. Small batch, while it lasts.</p>",
+        "button_label": "Shop the drop",
+        "button_link": "#shop",
+        "button2_label": "Collect all 4 pins",
+        "button2_link": "#pins",
+        "sticker_text": "Drop 01 out now!",
+        "show_stars": true
+      }
+    },
+    "marquee": {
+      "type": "fuzuki-marquee",
+      "blocks": {
+        "w0": {
+          "type": "word",
+          "settings": {
+            "text": "Enamel pins"
+          }
+        },
+        "w1": {
+          "type": "word",
+          "settings": {
+            "text": "Galaxy tee"
+          }
+        },
+        "w2": {
+          "type": "word",
+          "settings": {
+            "text": "Acrylic standee"
+          }
+        },
+        "w3": {
+          "type": "word",
+          "settings": {
+            "text": "Plushie soon"
+          }
+        }
+      },
+      "block_order": [
+        "w0",
+        "w1",
+        "w2",
+        "w3"
+      ],
+      "settings": {
+        "ribbon_bg": "#C4EB5E",
+        "section_bg": "#FF7EB6",
+        "tilt": -1.6,
+        "speed": 30,
+        "separator": "✦"
+      }
+    },
+    "main": {
+      "type": "fuzuki-collection",
+      "settings": {
+        "heading": "The drop",
+        "show_description": false,
+        "layout": "grid",
+        "columns": 4,
+        "image_ratio": "square",
+        "show_filters": true,
+        "show_type": true,
+        "hover_image": true,
+        "per_page": 48,
+        "hidden_tag": "fuzuki-hidden",
+        "product_template": "custom-pdp-fuzukimiki",
+        "empty_text": "New drops coming soon!",
+        "anchor": "shop",
+        "section_bg": "#FF7EB6"
+      }
+    },
+    "pins": {
+      "type": "fuzuki-feature",
+      "blocks": {
+        "pin_0": {
+          "type": "bubble",
+          "settings": {
+            "caption": "Miki"
+          }
+        },
+        "pin_1": {
+          "type": "bubble",
+          "settings": {
+            "caption": "Pink Bow"
+          }
+        },
+        "pin_2": {
+          "type": "bubble",
+          "settings": {
+            "caption": "Glorb"
+          }
+        },
+        "pin_3": {
+          "type": "bubble",
+          "settings": {
+            "caption": "Rose"
+          }
+        }
+      },
+      "block_order": [
+        "pin_0",
+        "pin_1",
+        "pin_2",
+        "pin_3"
+      ],
+      "settings": {
+        "section_bg": "#C4EB5E",
+        "text_tone": "dark",
+        "wave_top": true,
+        "show_stars": false,
+        "media_side": "right",
+        "anchor": "pins",
+        "heading": "Collect|all 4",
+        "text": "<p>1.25″ glossy epoxy on black metal with a butterfly clutch. One for every corner of the stream.</p>",
+        "animate_media": true,
+        "button_label": "Get the set",
+        "show_price": true,
+        "product_template": "custom-pdp-fuzukimiki",
+        "button_style": "pink",
+        "show_signup": false,
+        "signup_button": "Notify me",
+        "signup_tag": "fuzuki-alerts",
+        "signup_success": "You're on the list! ✦"
+      }
+    },
+    "plushie": {
+      "type": "fuzuki-feature",
+      "settings": {
+        "section_bg": "#8B7BE8",
+        "text_tone": "light",
+        "wave_top": true,
+        "show_stars": false,
+        "media_side": "right",
+        "anchor": "plushie",
+        "heading": "Miki plushie|is coming",
+        "text": "<p>Super soft, huggable and currently in production. Get on the list and we’ll email you the second pre-orders open.</p>",
+        "placeholder_label": "Placeholder · swap for plushie photo",
+        "animate_media": true,
+        "sticker_text": "In production",
+        "show_price": true,
+        "product_template": "custom-pdp-fuzukimiki",
+        "button_style": "butter",
+        "show_signup": true,
+        "signup_button": "Notify me",
+        "signup_tag": "fuzuki-plushie",
+        "signup_success": "You're on the list! We'll email you when pre-orders open ✦"
+      }
+    },
+    "standee": {
+      "type": "fuzuki-feature",
+      "settings": {
+        "section_bg": "#2B3270",
+        "gradient_bg": "linear-gradient(180deg, #2B3270 0%, #4D4C9E 70%, #6A5FB8 100%)",
+        "text_tone": "light",
+        "wave_top": true,
+        "show_stars": true,
+        "media_side": "left",
+        "anchor": "standee",
+        "heading": "Fireworks|on your desk",
+        "text": "<p>Layered acrylic standee: Miki with sparklers, Glorb on the cooler and a beach ball that stands on its own.</p>",
+        "chips": "Acrylic, Printed both sides, Drop 01 only",
+        "image": "shopify://shop_images/stand_1_1.png",
+        "animate_media": true,
+        "button_label": "Shop the standee",
+        "button_link": "#shop",
+        "show_price": true,
+        "product_template": "custom-pdp-fuzukimiki",
+        "button_style": "butter",
+        "show_signup": false,
+        "signup_button": "Notify me",
+        "signup_tag": "fuzuki-alerts",
+        "signup_success": "You're on the list! ✦"
+      }
+    },
+    "faq": {
+      "type": "fuzuki-faq",
+      "blocks": {
+        "q1": {
+          "type": "faq",
+          "settings": {
+            "question": "Is this official merch?",
+            "answer": "<p>Yes! Every design is approved by Fuzuki Miki and made by Mainfactor.</p>"
+          }
+        },
+        "q2": {
+          "type": "faq",
+          "settings": {
+            "question": "When will my order ship?",
+            "answer": "<p>In-stock items ship within a few business days. You'll get tracking by email as soon as it's on the way.</p>"
+          }
+        },
+        "q3": {
+          "type": "faq",
+          "settings": {
+            "question": "How does the tee fit?",
+            "answer": "<p>Comfort Colors tees have a relaxed, unisex fit. Size down for a closer fit.</p>"
+          }
+        },
+        "q4": {
+          "type": "faq",
+          "settings": {
+            "question": "When does the plushie drop?",
+            "answer": "<p>It's in production now. Join the plushie list above and we'll email you first.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4"
+      ],
+      "settings": {
+        "heading": "Good|to know",
+        "open_first": true,
+        "section_bg": "#FF7EB6",
+        "wave_top": true
+      }
+    },
+    "footer": {
+      "type": "fuzuki-footer",
+      "blocks": {
+        "link_1": {
+          "type": "link",
+          "settings": {
+            "label": "Shipping & returns",
+            "url": "/policies/shipping-policy"
+          }
+        },
+        "link_2": {
+          "type": "link",
+          "settings": {
+            "label": "Refund policy",
+            "url": "/policies/refund-policy"
+          }
+        },
+        "link_3": {
+          "type": "link",
+          "settings": {
+            "label": "Contact",
+            "url": "/pages/contact"
+          }
+        }
+      },
+      "block_order": [
+        "link_1",
+        "link_2",
+        "link_3"
+      ],
+      "settings": {
+        "logo": "shopify://shop_images/fuzuki_7e9d2773-168d-48d6-b2fd-64be48c7344f.png",
+        "brand_name": "Fuzuki Miki",
+        "logo_width": 190,
+        "animate_logo": true,
+        "credit": "Powered by <b>Mainfactor</b>",
+        "section_bg": "#FF7EB6"
+      }
+    }
+  },
+  "order": [
+    "header",
+    "hero",
+    "marquee",
+    "main",
+    "pins",
+    "plushie",
+    "standee",
+    "faq",
+    "footer"
+  ]
+}
