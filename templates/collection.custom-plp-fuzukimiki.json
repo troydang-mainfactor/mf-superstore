@@ -7,6 +7,7 @@
  * made to this file may be overwritten.
  * ------------------------------------------------------------
  */
+
 {
   "sections": {
     "header": {
@@ -182,25 +183,29 @@
         "pin_0": {
           "type": "bubble",
           "settings": {
-            "caption": "Miki"
+            "caption": "Miki",
+            "image": "shopify://shop_images/fuzuki-miki-miki-enamel-pin-01-front.jpg"
           }
         },
         "pin_1": {
           "type": "bubble",
           "settings": {
-            "caption": "Pink Bow"
+            "caption": "Pink Bow",
+            "image": "shopify://shop_images/fuzuki-miki-pink-bow-enamel-pin-01-front.jpg"
           }
         },
         "pin_2": {
           "type": "bubble",
           "settings": {
-            "caption": "Glorb"
+            "caption": "Glorb",
+            "image": "shopify://shop_images/fuzuki-miki-glorb-enamel-pin-01-front.jpg"
           }
         },
         "pin_3": {
           "type": "bubble",
           "settings": {
-            "caption": "Rose"
+            "caption": "Rose",
+            "image": "shopify://shop_images/fuzuki-miki-rose-enamel-pin-01-front.jpg"
           }
         }
       },
@@ -227,7 +232,8 @@
         "show_signup": false,
         "signup_button": "Notify me",
         "signup_tag": "fuzuki-alerts",
-        "signup_success": "You're on the list! ✦"
+        "signup_success": "You're on the list! ✦",
+        "product": "pins-bundle-fuzuki-miki"
       }
     },
     "plushie": {
@@ -268,15 +274,15 @@
         "chips": "Acrylic, Printed both sides, Drop 01 only",
         "image": "shopify://shop_images/stand_1_1.png",
         "animate_media": true,
-        "button_label": "Shop the standee",
-        "button_link": "#shop",
+        "button_label": "Add the standee",
         "show_price": true,
         "product_template": "custom-pdp-fuzukimiki",
         "button_style": "butter",
         "show_signup": false,
         "signup_button": "Notify me",
         "signup_tag": "fuzuki-alerts",
-        "signup_success": "You're on the list! ✦"
+        "signup_success": "You're on the list! ✦",
+        "product": "standee-fuzuki-miki"
       }
     },
     "faq": {

@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap">
 {{ 'fuzuki-store.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'fuzuki-store.js' | asset_url }}" defer></script>
-<script type="application/json" id="FuzukiStrings">{{ s.strings_json | default: '{}' }}</script>
+<script type="application/json" id="FuzukiStrings">{%- if s.strings_json != blank -%}{{ s.strings_json }}{%- endif -%}</script>
 
 {%- style -%}
   :root {
@@ -165,7 +165,7 @@
       "name": "Announcement",
       "settings": [
         { "type": "text", "id": "text", "label": "Text", "default": "Drop 01 · Summer Fireworks is live" },
-        { "type": "url", "id": "url", "label": "Link" }
+        { "type": "text", "id": "url", "label": "Link", "info": "Optional. A URL or path." }
       ]
     },
     {
