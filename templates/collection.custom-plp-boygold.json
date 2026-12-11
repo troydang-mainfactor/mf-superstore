@@ -53,7 +53,6 @@
       "blocks": {
         "ai_gen_block_3bd0312_wxU9Pk": {
           "type": "ai_gen_block_3bd0312",
-          "disabled": true,
           "settings": {
             "banner_one_desktop": "shopify://shop_images/Banner_BOOPLOutNow_6d713e34-dc0e-4772-adb4-f6428a9cf1ea.png",
             "banner_one_mobile": "shopify://shop_images/1x1_BOOPLVinyl_Restock.png",

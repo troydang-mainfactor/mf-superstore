@@ -1,0 +1,15 @@
+{
+  "sections": {
+    "main": {
+      "type": "eu-withdrawal-form",
+      "settings": {
+        "button_class": "btn",
+        "secondary_button_class": "btn btn--secondary",
+        "heading": "Submit EU Withdrawal"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

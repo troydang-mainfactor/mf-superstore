@@ -9,6 +9,36 @@
  */
 {
   "sections": {
+    "blocks_a67qWk": {
+      "type": "_blocks",
+      "blocks": {
+        "ai_gen_block_fe137ac_RjqGrP": {
+          "type": "ai_gen_block_fe137ac",
+          "name": "Announcement bar",
+          "settings": {
+            "text": "<strong>20% OFF SITEWIDE!</strong>",
+            "link_text": "",
+            "link_url": "",
+            "show_icon": false,
+            "icon_type": "megaphone",
+            "icon_size": 20,
+            "background_color": "#f3f3f3",
+            "text_color": "#372561",
+            "link_color": "#372561",
+            "link_hover_color": "#372561",
+            "font_size": 14,
+            "padding": 12
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "ai_gen_block_fe137ac_RjqGrP"
+      ],
+      "disabled": true,
+      "name": "Announcement bar",
+      "settings": {}
+    },
     "custom-page-header": {
       "type": "custom-page-header",
       "settings": {
@@ -47,35 +77,6 @@
         "social_apple_link": "",
         "social_spotify_link": ""
       }
-    },
-    "blocks_a67qWk": {
-      "type": "_blocks",
-      "blocks": {
-        "ai_gen_block_fe137ac_RjqGrP": {
-          "type": "ai_gen_block_fe137ac",
-          "name": "Announcement bar",
-          "settings": {
-            "text": "<strong>20% OFF SITEWIDE!</strong>",
-            "link_text": "",
-            "link_url": "",
-            "show_icon": false,
-            "icon_type": "megaphone",
-            "icon_size": 20,
-            "background_color": "#F3F3F3",
-            "text_color": "#372561",
-            "link_color": "#372561",
-            "link_hover_color": "#372561",
-            "font_size": 14,
-            "padding": 12
-          },
-          "blocks": {}
-        }
-      },
-      "block_order": [
-        "ai_gen_block_fe137ac_RjqGrP"
-      ],
-      "name": "Announcement bar",
-      "settings": {}
     },
     "collection-header": {
       "type": "collection-header",

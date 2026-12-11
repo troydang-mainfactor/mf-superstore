@@ -13,7 +13,7 @@
       "type": "custom-page-header",
       "custom_css": [
         "a {color: #ffff;}",
-        "a {font-family: NeueHaasDisplay-Roman;}"
+        "a {font-family: Inter-Regular;}"
       ],
       "settings": {
         "color_page_background": "#2a2a2a",
@@ -35,21 +35,21 @@
         "desktop_logo_width": 250,
         "mobile_logo_width": 150,
         "logo_link": "shopify://collections/ten88",
-        "logo_layout": "stacked",
+        "logo_layout": "inline",
         "main_menu": "ten88-menu",
         "show_social_icons": true,
         "social_facebook_link": "",
         "social_twitter_link": "",
         "social_pinterest_link": "",
-        "social_instagram_link": "https://www.instagram.com/troyboi/",
+        "social_instagram_link": "https://www.instagram.com/ten88group/?hl=en",
         "social_snapchat_link": "",
-        "social_tiktok_link": "https://www.tiktok.com/@TroyBoi",
+        "social_tiktok_link": "",
         "social_tumblr_link": "",
         "social_linkedin_link": "",
-        "social_youtube_link": "https://www.youtube.com/@TroyBoiOfficial",
+        "social_youtube_link": "",
         "social_vimeo_link": "",
         "social_apple_link": "",
-        "social_spotify_link": "https://open.spotify.com/artist/0tvpihdAsKiNnP6sWS3jUI"
+        "social_spotify_link": "https://open.spotify.com/playlist/33fqjfXOXc7Nk7iXZCcLc2?si=6aFtgvl1TO-FHgcr8f8tPA&nd=1&dlsi=87fd503950874471"
       }
     },
     "collection-header": {
@@ -90,13 +90,13 @@
     "featured_collection_aHXPK6": {
       "type": "featured-collection",
       "custom_css": [
-        "a {color: #ffff;}",
-        "a {font-family: NeueHaasDisplay-Roman;}"
+        "{background-color: #f5f3ef; color: #0a0a0a;}",
+        "a,.grid-product__title,.grid-product__price {color: #0a0a0a; font-family: Inter-Regular;}"
       ],
       "settings": {
         "title": "",
         "home_featured_products": "ten88",
-        "per_row": 3,
+        "per_row": 4,
         "rows": 3,
         "mobile_scrollable": false,
         "view_all": false,

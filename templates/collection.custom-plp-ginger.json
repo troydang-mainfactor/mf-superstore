@@ -15,7 +15,7 @@
         "ai_gen_block_fe137ac_7krTUf": {
           "type": "ai_gen_block_fe137ac",
           "settings": {
-            "text": "Shop our Holiday Sale Now! Up to 70% off Sitewide!",
+            "text": "EXTENDED! Shop our Holiday Sale Now! Up to 70% off Sitewide!",
             "link_text": "",
             "link_url": "shopify://collections/ginger-minj",
             "show_icon": false,
@@ -34,6 +34,7 @@
       "block_order": [
         "ai_gen_block_fe137ac_7krTUf"
       ],
+      "disabled": true,
       "name": "Announcement bar",
       "settings": {}
     },
@@ -103,6 +104,7 @@
       "block_order": [
         "ai_gen_block_6f83755_mMJ3Jd"
       ],
+      "disabled": true,
       "name": "Hero image",
       "settings": {}
     },

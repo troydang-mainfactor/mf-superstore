@@ -9,6 +9,35 @@
  */
 {
   "sections": {
+    "blocks_jXgEam": {
+      "type": "_blocks",
+      "blocks": {
+        "ai_gen_block_fe137ac_wVx9iE": {
+          "type": "ai_gen_block_fe137ac",
+          "settings": {
+            "text": "<strong>20% OFF APPAREL!</strong>",
+            "link_text": "",
+            "link_url": "shopify://products/we-were-bodies-underwater-vinyl",
+            "show_icon": false,
+            "icon_type": "megaphone",
+            "icon_size": 20,
+            "background_color": "#8a0505",
+            "text_color": "#ffffff",
+            "link_color": "#ffffff",
+            "link_hover_color": "#cccccc",
+            "font_size": 14,
+            "padding": 12
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "ai_gen_block_fe137ac_wVx9iE"
+      ],
+      "disabled": true,
+      "name": "Announcement bar",
+      "settings": {}
+    },
     "custom-page-header": {
       "type": "custom-page-header",
       "settings": {
@@ -47,34 +76,6 @@
         "social_apple_link": "",
         "social_spotify_link": ""
       }
-    },
-    "blocks_jXgEam": {
-      "type": "_blocks",
-      "blocks": {
-        "ai_gen_block_fe137ac_wVx9iE": {
-          "type": "ai_gen_block_fe137ac",
-          "settings": {
-            "text": "<strong>20% OFF APPAREL!</strong>",
-            "link_text": "",
-            "link_url": "shopify://products/we-were-bodies-underwater-vinyl",
-            "show_icon": false,
-            "icon_type": "megaphone",
-            "icon_size": 20,
-            "background_color": "#8a0505",
-            "text_color": "#ffffff",
-            "link_color": "#ffffff",
-            "link_hover_color": "#cccccc",
-            "font_size": 14,
-            "padding": 12
-          },
-          "blocks": {}
-        }
-      },
-      "block_order": [
-        "ai_gen_block_fe137ac_wVx9iE"
-      ],
-      "name": "Announcement bar",
-      "settings": {}
     },
     "slideshow_qtFiU8": {
       "type": "slideshow",

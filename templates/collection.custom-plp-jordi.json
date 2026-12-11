@@ -13,7 +13,8 @@
       "type": "custom-page-header",
       "custom_css": [],
       "settings": {
-        "color_page_background": "#f7f7f7",
+        "color_page_background": "rgba(0,0,0,0)",
+        "color_page_background_image": "shopify://shop_images/Untitled_Design_-_2026-12-02T151746.022.png",
         "color_page_text": "#000000",
         "color_button_background": "#000000",
         "color_button_text": "#000000",
@@ -80,7 +81,7 @@
           "type": "product_grid",
           "settings": {
             "enable_collection_count": false,
-            "per_row": 3,
+            "per_row": 2,
             "rows_per_page": 7,
             "mobile_flush_grid": false
           }
@@ -88,6 +89,9 @@
       },
       "block_order": [
         "product_grid_kD9H8H"
+      ],
+      "custom_css": [
+        ".grid-product {justify-content: center !important; gap: 12px !important; max-width: 1000px; margin-left: auto !important; margin-right: auto !important; padding: 50px !important;}"
       ],
       "settings": {
         "enable_sidebar": false,

@@ -33,7 +33,7 @@
         "logo": "shopify://shop_images/The_Wild_Things_-_LOGO.png",
         "desktop_logo_width": 280,
         "mobile_logo_width": 150,
-        "logo_link": "https://mainfactormerch.com/collections/frontpage?view=custom-plp-twt",
+        "logo_link": "shopify://collections/the-wild-things",
         "logo_layout": "stacked",
         "main_menu": "",
         "show_social_icons": true,
@@ -90,7 +90,7 @@
       ],
       "custom_css": [
         "a {color: #d80000;}",
-        "h1,p,span,div,button,label,select,input {font-family: \"Nowduke-Regular\", sans-serif !important;}"
+        "h1,p,span,div,button,label,select,input {font-family: \"Amarai-Regular\", sans-serif !important;}"
       ],
       "settings": {
         "sku_enable": false,

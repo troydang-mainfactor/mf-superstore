@@ -22,7 +22,7 @@
             "show_icon": false,
             "icon_type": "megaphone",
             "icon_size": 20,
-            "background_color": "#F3F3F3",
+            "background_color": "#f3f3f3",
             "text_color": "#372561",
             "link_color": "#372561",
             "link_hover_color": "#372561",
@@ -35,6 +35,7 @@
       "block_order": [
         "ai_gen_block_fe137ac_LgBKWU"
       ],
+      "disabled": true,
       "name": "Announcement bar",
       "settings": {}
     },

@@ -9,6 +9,35 @@
  */
 {
   "sections": {
+    "blocks_QALigK": {
+      "type": "_blocks",
+      "blocks": {
+        "ai_gen_block_fe137ac_4jaENB": {
+          "type": "ai_gen_block_fe137ac",
+          "disabled": true,
+          "settings": {
+            "text": "15% OFF SITEWIDE",
+            "link_text": "",
+            "link_url": "shopify://collections/cynthia-parker",
+            "show_icon": false,
+            "icon_type": "megaphone",
+            "icon_size": 20,
+            "background_color": "#f7c0d5",
+            "text_color": "#ffffff",
+            "link_color": "#ffffff",
+            "link_hover_color": "#cccccc",
+            "font_size": 20,
+            "padding": 12
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "ai_gen_block_fe137ac_4jaENB"
+      ],
+      "name": "Announcement bar",
+      "settings": {}
+    },
     "custom-page-header": {
       "type": "custom-page-header",
       "custom_css": [
@@ -34,6 +63,7 @@
         "desktop_logo_width": 180,
         "mobile_logo_width": 120,
         "logo_link": "shopify://collections/cynthia-parker",
+        "logo_layout": "stacked",
         "main_menu": "",
         "show_social_icons": true,
         "social_facebook_link": "",
@@ -49,6 +79,33 @@
         "social_apple_link": "",
         "social_spotify_link": "https://open.spotify.com/artist/6Tf1lri2xBTwgrWc16yQOn?si=6j_sXn3QTJ6y8p4xoCl4zQ"
       }
+    },
+    "blocks_yc9r7g": {
+      "type": "_blocks",
+      "blocks": {
+        "ai_gen_block_3bd0312_kCzhLp": {
+          "type": "ai_gen_block_3bd0312",
+          "disabled": true,
+          "settings": {
+            "banner_one_desktop": "shopify://shop_images/BANNER_a8522625-b97a-4ff5-a354-c3943f1d068e.png",
+            "banner_one_mobile": "shopify://shop_images/MOBILE.png",
+            "banner_one_alt": "Featured banner",
+            "banner_one_link": "",
+            "banner_two_alt": "Alternate featured banner",
+            "banner_two_link": "",
+            "start_at": "",
+            "end_at": "",
+            "desktop_width_percent": 100,
+            "placeholder_color": "#f4f4f4"
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "ai_gen_block_3bd0312_kCzhLp"
+      ],
+      "name": "Scheduled hero banners",
+      "settings": {}
     },
     "collection-header": {
       "type": "collection-header",
@@ -201,7 +258,9 @@
     }
   },
   "order": [
+    "blocks_QALigK",
     "custom-page-header",
+    "blocks_yc9r7g",
     "collection-header",
     "main-collection",
     "featured_collection_aHXPK6",

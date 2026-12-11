@@ -65,7 +65,7 @@
         "title": "",
         "home_featured_products": "bonnie-mckee",
         "per_row": 4,
-        "rows": 1,
+        "rows": 10,
         "mobile_scrollable": true,
         "view_all": false,
         "divider": false

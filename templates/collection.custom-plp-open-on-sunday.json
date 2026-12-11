@@ -31,6 +31,7 @@
         "desktop_logo_width": 100,
         "mobile_logo_width": 160,
         "logo_link": "shopify://collections/open-on-sunday",
+        "logo_layout": "stacked",
         "main_menu": "lucille-talks-back",
         "show_social_icons": true,
         "social_facebook_link": "https://www.facebook.com/profile.php?id=61590824932622",
@@ -166,6 +167,58 @@
         "product_video_style": "muted"
       }
     },
+    "featured_product_UMEt6N": {
+      "type": "featured-product",
+      "blocks": {
+        "price_4bqFqq": {
+          "type": "price",
+          "settings": {}
+        },
+        "description_czj3mq": {
+          "type": "description",
+          "settings": {
+            "is_tab": false
+          }
+        },
+        "variant_picker_RP3xe3": {
+          "type": "variant_picker",
+          "settings": {
+            "variant_labels": true,
+            "picker_type": "button",
+            "product_dynamic_variants_enable": true,
+            "color_swatches": false
+          }
+        },
+        "buy_buttons_fNjTxr": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": true,
+            "surface_pickup_enable": true,
+            "show_gift_card_recipient": false
+          }
+        }
+      },
+      "block_order": [
+        "price_4bqFqq",
+        "description_czj3mq",
+        "variant_picker_RP3xe3",
+        "buy_buttons_fNjTxr"
+      ],
+      "name": "t:sections.featured-product.presets.featured_product.name",
+      "settings": {
+        "featured_product": "lucille-talks-back-50th-anniversary-musicares-edition-vinyl",
+        "divider": false,
+        "sku_enable": false,
+        "image_position": "left",
+        "image_size": "medium",
+        "product_zoom_enable": true,
+        "thumbnail_position": "beside",
+        "thumbnail_arrows": false,
+        "mobile_layout": "partial",
+        "enable_video_looping": true,
+        "product_video_style": "muted"
+      }
+    },
     "featured_collection_gmWC8r": {
       "type": "featured-collection",
       "disabled": true,
@@ -219,6 +272,7 @@
     "custom-page-header",
     "blocks_qnTLBM",
     "collection-header",
+    "featured_product_UMEt6N",
     "featured_product_KUbeVi",
     "featured_product_GgHi3M",
     "featured_collection_gmWC8r",

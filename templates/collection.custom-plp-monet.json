@@ -15,7 +15,7 @@
         "ai_gen_block_fe137ac_7krTUf": {
           "type": "ai_gen_block_fe137ac",
           "settings": {
-            "text": "We’re moving our Warehouse! Orders placed today may experience slight delays in fulfillment.",
+            "text": "20% OFF ALL ITEMS UNTIL 12/7!",
             "link_text": "",
             "link_url": "",
             "show_icon": false,
@@ -60,6 +60,7 @@
         "desktop_logo_width": 400,
         "mobile_logo_width": 200,
         "logo_link": "shopify://collections/monet-x-change",
+        "logo_layout": "stacked",
         "main_menu": "monet-x-change-menu",
         "show_social_icons": true,
         "social_facebook_link": "",

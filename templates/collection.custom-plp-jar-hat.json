@@ -9,6 +9,38 @@
  */
 {
   "sections": {
+    "blocks_bpzcJB": {
+      "type": "_blocks",
+      "blocks": {
+        "ai_gen_block_fe137ac_JQn7nV": {
+          "type": "ai_gen_block_fe137ac",
+          "settings": {
+            "text": "20% OFF APPAREL & ACCESSORIES",
+            "link_text": "",
+            "link_url": "",
+            "show_icon": false,
+            "icon_type": "star",
+            "icon_size": 20,
+            "background_color": "#c6224e",
+            "text_color": "#ffffff",
+            "link_color": "#ffffff",
+            "link_hover_color": "#6e3d7b",
+            "font_size": 14,
+            "padding": 12
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "ai_gen_block_fe137ac_JQn7nV"
+      ],
+      "disabled": true,
+      "custom_css": [
+        "a {color: #ffffff;}"
+      ],
+      "name": "Announcement bar",
+      "settings": {}
+    },
     "custom-page-header": {
       "type": "custom-page-header",
       "settings": {
@@ -47,37 +79,6 @@
         "social_apple_link": "",
         "social_spotify_link": ""
       }
-    },
-    "blocks_bpzcJB": {
-      "type": "_blocks",
-      "blocks": {
-        "ai_gen_block_fe137ac_JQn7nV": {
-          "type": "ai_gen_block_fe137ac",
-          "settings": {
-            "text": "20% OFF APPAREL & ACCESSORIES",
-            "link_text": "",
-            "link_url": "",
-            "show_icon": false,
-            "icon_type": "star",
-            "icon_size": 20,
-            "background_color": "#c6224e",
-            "text_color": "#ffffff",
-            "link_color": "#ffffff",
-            "link_hover_color": "#6e3d7b",
-            "font_size": 14,
-            "padding": 12
-          },
-          "blocks": {}
-        }
-      },
-      "block_order": [
-        "ai_gen_block_fe137ac_JQn7nV"
-      ],
-      "custom_css": [
-        "a {color: #ffffff;}"
-      ],
-      "name": "Announcement bar",
-      "settings": {}
     },
     "collection-header": {
       "type": "collection-header",
