@@ -254,6 +254,7 @@
     },
     "plushie": {
       "type": "fuzuki-feature",
+      "disabled": true,
       "settings": {
         "section_bg": "#8b7be8",
         "gradient_bg": "",
