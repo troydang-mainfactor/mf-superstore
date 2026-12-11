@@ -168,7 +168,7 @@
     "main": {
       "type": "fuzuki-collection",
       "settings": {
-        "heading": "The drop",
+        "heading": "SHOP NOW",
         "show_description": false,
         "layout": "grid",
         "columns": 4,
