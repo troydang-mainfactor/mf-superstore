@@ -362,13 +362,13 @@
         "brand_name": "Fuzuki Miki",
         "logo_width": 190,
         "animate_logo": true,
-        "menu": "fuzuki-miki-footer",
+        "menu": "footer",
         "social_youtube": "",
         "social_twitch": "",
         "social_x": "",
         "social_instagram": "",
         "social_tiktok": "",
-        "credit": "Powered by <b>Mainfactor</b>",
+        "credit": "Powered by <strong>Mainfactor</strong>",
         "section_bg": "#ff7eb6"
       }
     }
