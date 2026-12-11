@@ -160,7 +160,7 @@
       "settings": {
         "ribbon_bg": "#c4eb5e",
         "section_bg": "#ff7eb6",
-        "tilt": -2,
+        "tilt": -1,
         "speed": 30,
         "separator": "✦"
       }
