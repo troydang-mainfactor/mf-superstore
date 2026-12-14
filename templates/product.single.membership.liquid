@@ -34,14 +34,14 @@
     <!-- Product Metatags -->
     <meta itemprop="url" content="{{ shop.url }}{{ product.url }}">
     <meta itemprop="image" content="{{ featured_image }}">
-    {%- comment %}<locksmith:4810>{% endcomment -%}
+    {%- comment %}<locksmith:8722>{% endcomment -%}
       {%- capture var %}{% render 'locksmith-variables', variable: 'transparent', hiding_scope: 'resource' %}{% endcapture %}{% if var == 'true' %}<meta property="og:title" content="{{ product.title }}">{% endif -%}
       {%- comment %}original: <meta property="og:title" content="{{ product.title }}">{%- endcomment %}
-    {%- comment %}</locksmith:4810>{% endcomment -%}
-    {%- comment %}<locksmith:590c>{% endcomment -%}
-      {%- capture var %}{% render 'locksmith-variables', variable: 'transparent', hiding_scope: 'resource' %}{% endcapture %}{% if var == 'true' %}<meta property="og:image" content="{{ featured_image }}">{% endif -%}
+    {%- comment %}</locksmith:8722>{% endcomment -%}
+    {%- comment %}<locksmith:a58c>{% endcomment -%}
+      {%- capture var %}{% render 'locksmith-variables', variable: 'transparent', hiding_scope: 'resource' %}{% endcapture %}{% if var == 'true' %}<meta property="og:image" content="{{ featured_image }}">{% else %}<meta property="og:image" content="">{% endif -%}
       {%- comment %}original: <meta property="og:image" content="{{ featured_image }}">{%- endcomment %}
-    {%- comment %}</locksmith:590c>{% endcomment -%}
+    {%- comment %}</locksmith:a58c>{% endcomment -%}
     <meta property="og:url" content="{{ shop.url }}{{ product.url }}">
 
     <!-- Left Column -->
