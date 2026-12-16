@@ -81,6 +81,7 @@
       "blocks": {
         "image_4P9ttP": {
           "type": "image",
+          "disabled": true,
           "settings": {
             "top_subheading": "",
             "title": "",
@@ -102,6 +103,7 @@
       "block_order": [
         "image_4P9ttP"
       ],
+      "disabled": true,
       "name": "t:sections.slideshow.presets.hero_optional_slideshow.name",
       "settings": {
         "section_height": "natural",
