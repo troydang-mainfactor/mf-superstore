@@ -26,13 +26,6 @@
             "url": ""
           }
         },
-        "ann_3": {
-          "type": "announcement",
-          "settings": {
-            "text": "Miki plushie coming soon",
-            "url": ""
-          }
-        },
         "ann_4": {
           "type": "announcement",
           "settings": {
@@ -80,7 +73,6 @@
       "block_order": [
         "ann_1",
         "ann_2",
-        "ann_3",
         "ann_4",
         "nav_all",
         "nav_pins",
