@@ -15,7 +15,7 @@
         "a {color: #ffffff;}"
       ],
       "settings": {
-        "color_page_background": "#122433",
+        "color_page_background": "#BBA695",
         "color_page_text": "#ffffff",
         "color_button_background": "#000000",
         "color_button_text": "#ffffff",
@@ -89,7 +89,7 @@
       ],
       "custom_css": [
         "a {color: #d80000;}",
-        "h1 {font-family: NittiTypewriter-Normal;}"
+        "h1 {font-family: TAYSweetheartRegular;}"
       ],
       "settings": {
         "sku_enable": false,
