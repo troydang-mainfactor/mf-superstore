@@ -13,10 +13,10 @@
       "type": "custom-page-header",
       "custom_css": [
         "a {color: #ffff;}",
-        "a {font-family: NittiTypewriter-Normal;}"
+        "a {font-family: TAYSweetheartRegular;}"
       ],
       "settings": {
-        "color_page_background": "#BBA695",
+        "color_page_background": "#bba695",
         "color_page_text": "#ffffff",
         "color_button_background": "#000000",
         "color_button_text": "#ffffff",
