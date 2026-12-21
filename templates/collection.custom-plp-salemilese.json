@@ -90,7 +90,7 @@
     "featured_collection_aHXPK6": {
       "type": "featured-collection",
       "custom_css": [
-        "a {font-family: NittiTypewriter-Normal;}"
+        "a {font-family: TAYSweetheartRegular;}"
       ],
       "settings": {
         "title": "",
