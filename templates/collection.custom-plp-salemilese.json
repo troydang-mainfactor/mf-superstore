@@ -119,7 +119,7 @@
     "featured_collection_aHXPK6": {
       "type": "featured-collection",
       "custom_css": [
-        "a {font-family: TAYSweetheartRegular;}"
+        "a,a * {font-family: TAYSweetheartRegular; text-transform: capitalize !important;}"
       ],
       "settings": {
         "title": "",
