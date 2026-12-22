@@ -52,6 +52,41 @@
         "social_spotify_link": "https://open.spotify.com/artist/3QJUFtGBGL05vo0kCJZsmT?si=fOOC0uSaSp2wkmRORe8SIw&nd=1&dlsi=a82d9f5173fb4c50"
       }
     },
+    "blocks_AFnG6R": {
+      "type": "_blocks",
+      "blocks": {
+        "ai_gen_block_9c37ee1_Jwj9dh": {
+          "type": "ai_gen_block_9c37ee1",
+          "settings": {
+            "image": "shopify://shop_images/Photo_Feb_13_2014_1_43_46_PM.jpg",
+            "aspect_ratio": "16/9",
+            "desktop_width_percent": 100,
+            "show_overlay": false,
+            "overlay_color": "#000000",
+            "overlay_opacity": 30,
+            "show_content": true,
+            "heading": "",
+            "heading_size": 48,
+            "text": "",
+            "text_size": 18,
+            "text_color": "#ffffff",
+            "button_text": "Shop now",
+            "button_link": "",
+            "button_text_size": 16,
+            "button_color": "#de2e2e",
+            "button_text_color": "#ffffff",
+            "button_hover_color": "#000000",
+            "button_border_radius": 4
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "ai_gen_block_9c37ee1_Jwj9dh"
+      ],
+      "name": "Image banner",
+      "settings": {}
+    },
     "collection-header": {
       "type": "collection-header",
       "disabled": true,
@@ -178,16 +213,16 @@
             "desktop_width_percent": 100,
             "padding": 40,
             "text_alignment": "center",
-            "background_color": "#BBA695",
+            "background_color": "#bba695",
             "text_color": "#ffffff",
-            "link_color": "#7B0000",
-            "button_color": "#7B0000",
+            "link_color": "#7b0000",
+            "button_color": "#7b0000",
             "button_text_color": "#ffffff",
             "button_hover_color": "#000000",
             "input_background_color": "#ffffff",
             "input_text_color": "#000000",
             "input_border_color": "#cccccc",
-            "success_color": "#7B0000",
+            "success_color": "#7b0000",
             "error_color": "#d82c0d",
             "heading_size": 28,
             "text_size": 16,
@@ -210,6 +245,7 @@
   },
   "order": [
     "custom-page-header",
+    "blocks_AFnG6R",
     "collection-header",
     "main-collection",
     "featured_collection_aHXPK6",
