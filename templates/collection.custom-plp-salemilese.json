@@ -69,8 +69,8 @@
             "overlay_opacity": 30,
             "title_size": 48,
             "subtitle_size": 18,
-            "desktop_height": 700,
-            "mobile_height": 500
+            "desktop_height": 780,
+            "mobile_height": 580
           },
           "blocks": {}
         }
